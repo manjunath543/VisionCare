@@ -1,0 +1,342 @@
+[0] (Normal): 
+[1] (Normal): ACKNOWLEDGEMENT
+[2] (Normal): We are indebted to our Principal, Dr. V. A. Kulkarni, and the management of KLS VDIT for providing the facilities and academic environment that supported this major project.
+[3] (Normal): We express our sincere gratitude to Dr. Venkatesh Shankar, Head of the Department of Computer Science and Engineering, for his encouragement, guidance and valuable suggestions throughout the work.
+[4] (Normal): We are grateful to our project guide, Prof. Rajat Acharya, Department of Computer Science and Engineering, for his constant support, expert guidance, constructive feedback and encouragement during the development of this project.
+[5] (Normal): We thank the teaching and non-teaching staff of the Department of Computer Science and Engineering for their assistance. Finally, we acknowledge the collaboration and dedication of all team members.
+[6] (Normal): 
+[7] (Normal): 
+[8] (Normal): 
+[9] (Normal): 
+[10] (Normal): 
+[11] (Normal): Manjunath Badiger - 2VD24CS404
+[12] (Normal):                                                                                       Aditya Javoor  - 2VD24CS400
+[13] (Normal):                                                                                        Lohit Talawar - 2VD24CS402
+[14] (Normal):                                                                                           Shriniketan Kulkarni - 2VD23CS067
+[15] (Normal): 
+[16] (Normal): 
+[17] (Normal): 
+[18] (Normal): 
+[19] (Normal): 
+[20] (Normal):                                                                                                                                             i
+[21] (Normal): ABSTRACT
+[22] (Normal): Eye diseases such as diabetic retinopathy, glaucoma, cataract and age-related macular degeneration can threaten vision, while access to retinal screening may be limited by the cost of equipment and distance from specialist services. This project describes a connected screening-support workflow that links retinal-image submission, preliminary AI classification and patient report access.
+[23] (Normal): The software design described in the project materials includes a React healthcare-worker interface, a FastAPI/Python backend, a PyTorch Vision Transformer configured for five retinal-image categories, PostgreSQL storage, PDF report generation with ReportLab and a Flutter patient application. Image processing uses OpenCV and Pillow, including resizing to 224 by 224 pixels, CLAHE contrast enhancement, circular masking and normalization.
+[24] (Normal): The Raspberry Pi, camera, optical assembly and controlled illumination form a proposed acquisition unit and are not reported as assembled or integrated. The supplied material does not establish a reproducible held-out evaluation, verified accuracy or clinical validity; model outputs are therefore preliminary screening information requiring professional interpretation.
+[25] (Normal): Keywords: retinal screening, Edge AI, Internet of Things, Vision Transformer, FastAPI, patient reporting
+[26] (Normal): 
+[27] (Normal): 
+[28] (Normal): 
+[29] (Normal): 
+[30] (Normal): 
+[31] (Normal): 
+[32] (Normal): 
+[33] (Normal): 
+[34] (Normal): 
+[35] (Normal): 
+[36] (Normal): 
+[37] (Normal):                                                                                                                                                    ii
+[38] (Normal):                          TABLE OF CONTENTS
+[39] (Normal): 
+[40] (Normal): LIST OF FIGURES
+[41] (Normal): 
+[42] (Normal): LIST OF TABLES
+[43] (Normal): 
+[44] (Normal): CHAPTER 1
+[45] (Heading 1): INTRODUCTION
+[46] (Normal): Eye health affects independence, learning, employment and quality of life. Many eye conditions develop gradually, and people often seek an examination only after their vision is affected. Access to specialist equipment and trained professionals can be limited in remote or economically disadvantaged communities, so a practical screening-support platform that organises image-based screening information and makes preliminary results easy to share with a healthcare professional can be valuable.
+[47] (Normal): VisionCare is a Portable Smart Retinal Screening System for Early Eye Disease Detection Using Edge AI and IoT. The project combines a proposed portable image-acquisition device with a digital healthcare workflow. The software side connects a healthcare-worker web interface (React), a backend service (FastAPI/Python), an AI classification model (a PyTorch Vision Transformer), a PostgreSQL database, PDF report generation and a patient mobile application (Flutter).
+[48] (Normal): The system follows a three-layer concept: image acquisition, processing and application. The proposed acquisition hardware uses a camera, optical components, controlled illumination and a Raspberry Pi-based unit. This device is a proposed component; it is not claimed as assembled or validated. The software upload route is the independently testable input path.
+[49] (Heading 2): 1.1 Problem Statement
+[50] (Normal): Access to retinal screening may be restricted by the cost of specialist equipment, the distance to healthcare centres and the limited availability of trained staff. In addition, a screening result that is not stored as a patient-linked record is difficult to review or share. The problem addressed by this project is therefore stated as follows: to design a portable image-acquisition concept and a connected software platform that manages retinal images, produces preliminary AI screening outputs, and delivers patient-linked reports to healthcare workers and patients.
+[51] (Heading 2): 1.2 Motivation
+[52] (List Paragraph): Accessible screening. To explore a portable, low-cost approach to retinal image acquisition and preliminary screening.
+[53] (List Paragraph): Connected workflow. To link an AI workflow with a healthcare-worker web interface and a patient-facing mobile application.
+[54] (List Paragraph): Organised records. To keep patient records and screening outputs organised through backend and database services.
+[55] (List Paragraph): Follow-up. To support report sharing and follow-up with an eye-care professional.
+[56] (List Paragraph): Expandable prototype. To build an academic prototype that can be improved through further testing and hardware integration.
+[57] (Heading 2): 1.3 Objectives
+[58] (List Paragraph): To design a portable retinal image-acquisition arrangement using a camera, optical components, illumination and a Raspberry Pi-based unit.
+[59] (List Paragraph): To develop a web application for healthcare workers to select a patient, upload an image and initiate screening.
+[60] (List Paragraph): To build backend API services for request validation, image handling, model execution and report workflows.
+[61] (List Paragraph): To integrate a PyTorch Vision Transformer (ViT) model configured for five retinal-image categories.
+[62] (List Paragraph): To store patient and scan metadata in PostgreSQL.
+[63] (List Paragraph): To generate PDF screening reports and give patients access to them through a Flutter application.
+[64] (List Paragraph): To document test cases, observed results, limitations and future work without inventing performance values.
+[65] (Heading 2): 1.4 Scope
+[66] (Normal): The scope covers the software workflow for image upload and preliminary classification, patient-linked report handling, the web and mobile interfaces, and the proposed Raspberry Pi-based acquisition unit. It includes design documentation and functional testing of the parts that can be demonstrated in software. The project does not claim that the physical imaging device has been assembled, that the system is clinically validated, or that a particular accuracy or response time has been measured. AI results are preliminary screening outputs and are not a diagnosis.
+[67] (Heading 2): 1.5 Organisation
+[68] (Normal):  The remainder of the report is organised as follows.Chapter 2 reviews related research. Chapter 3 lists the requirements and Chapter 4 the tools and technologies. Chapter 5 presents the architecture, modules, database and algorithms. Chapter 6 covers testing and evidence status, Chapter 7 the snapshots and working, and Chapter 8 the advantages, disadvantages and conclusion, followed by the future scope, references and appendices.
+[69] (Normal): CHAPTER 2
+[70] (Heading 1): LITERATURE SURVEY
+[71] (Heading 2): 2.1 Existing Systems
+[72] (Heading 3): 1. IoT& AI-ML Based Portable Non-Contact Retinal Imaging for Glaucoma and Eye Disease Monitoring at Home 
+[73] (Heading 3): Authors:PranavWankhede, TannuBhusari, VedikaTammewar, Rahul Agrawal,ChetanDhule, NekitaChavan Morris 
+[74] (Heading 3): Emails: pranavwankhede986@gmail.com tanubhusari03@gmail.com vedikadtammewar@gmail.com 
+[75] (Heading 3): A major contributor to irreversible blindness, glaucoma necessitates early detection for efficient treatment. Traditional diagnostic methods rely on specialized clinical equipment, limiting accessibility. This paper introduces a Non Contact Portable Glaucoma Detection Device that incorporates machine learning (ML) and Internet of Things (IoT) for real-time automated diagnosis. It employs a 20D Double Aspheric Lens to enlarge the retina and the Raspberry Pi Camera takes an image that is processed. A YOLO11x-cls model on Raspberry Pi diagnoses the image and puts it into one of four categories: Normal, Diabetic Retinopathy, Cataract, or Glaucoma. The output is presented on a Touchscreen LCD for immediate feedback to the user. Training was conducted on 5,897 retinal images with TensorFlow, PyTorch, and Ultralights Hub, and performance was optimized using transfer learning and hyperparameter optimization. Testing yielded 94.6 accuracy with 95 precision and 100 recall at 50% confidence threshold. The proposed technique is a cost effective, portable AI driven system for the detection of early glaucoma with home screening and reduced dependence on specialty centers. Upgradation plans incorporate cloud integration, self enhancement of images, and wider disease classification to make the diagnosis more accessible.
+[76] (Heading 3): 2. Retinal OCT Image Registration: Methods and Applications 
+[77] (Heading 3): Authors: LingjiaoPan ,Xinjian Chen , Senior Member, IEEE 
+[78] (Heading 3): Retinal image registration is a critical task in the diagnosis and treatment of various eye diseases. And as a relatively new imaging method, optical coherence to mography (OCT) has been widely used in the diagnosis of retinal diseases. This paper is devoted to retinal OCT image registration methods and their clinical applications. Regis tration methods including volumetric transformation based registration methods andimagefeatures-basedregistration methods are systematically reviewed. Furthermore, to bet ter understanding these methods, their applications in correcting scanning artifacts, reducing speckle noise, fusing and splicing images and evaluating longitudinal disease progression are studied as well. At the end of this paper, registration of retina with serious pathology and registration with deep learning technique are also discussed.
+[79] (Heading 3): 2.1.3 Deep Learning for Diagnosis and Referral
+[80] (Normal): De Fauw et al. presented clinically applicable deep learning for diagnosis and referral in retinal disease [5]. Their system connects automated image analysis with referral decisions, which is relevant to VisionCare’s report workflow. A prototype must nevertheless distinguish an algorithm’s output from a clinician’s final diagnosis.
+[81] (Heading 3): 2.1.4 IoT and AI/ML-Based Portable Retinal Imaging
+[82] (Normal): Wankhede et al. describe a portable, non-contact retinal imaging approach that uses IoT and AI/ML for glaucoma and eye-disease monitoring at home [1]. It is the closest inspiration for VisionCare, which also pairs a portable acquisition concept with connected software. VisionCare does This chapter surveys the work on which VisionCare builds. It moves from portable IoT-based retinal imaging, through deep learning for retinal disease and AI in ophthalmology, to edge intelligence. It does not claim that any published result has been reproduced by VisionCare. 
+[83] (Heading 2): 2.2 Comparative Analysis
+[84] (Normal): Table 2.2 summarises the selected works, their relevance to VisionCare and the caution that applies to each.
+[85] (Normal): Table 2.2 Summary of selected related work
+[86] (Normal): 
+[87] (Normal): The benefits of portability, automated analysis and connected records are design goals, not proof of clinical effectiveness.
+[88] (Heading 2): 2.3 Research Gap and Summary
+[89] (Normal): The reviewed work supports AI-assisted retinal screening, but published systems tend to focus either on model performance or on a specific device, and rarely describe one connected workflow from image submission to patient report access. VisionCare addresses this gap by:
+[90] (List Paragraph): combining a portable acquisition concept with web and mobile applications, and stating implementation status and limitations openly.
+[91] (Normal): CHAPTER 3
+[92] (Heading 1): SYSTEM REQUIREMENTS
+[93] (Normal): This chapter lists what is required to build and run VisionCare. A requirement is not proof that the feature has been fully tested; implementation status is recorded in Chapter 6.
+[94] (Heading 2): 3.1 Software Requirements
+[95] (Normal): React, Vite: Healthcare-worker web interface; Vite development server and proxy
+[96] (Normal): FastAPI, Python, Uvicorn: Backend REST API and application services
+[97] (Normal): PyTorch, Vision Transformer (ViT): Model loading and inference (five-class checkpoint)
+[98] (Normal): OpenCV, Pillow: Image handling and preprocessing
+[99] (Normal): PostgreSQL: Relational storage of patient, scan and result data
+[100] (Normal): Flutter, Dart: Patient mobile application
+[101] (Normal): ReportLab: PDF report generation
+[102] (Normal): JWT: Token-based authentication
+[103] (Normal): VS Code / Cursor, Git: Development and version control
+[104] (Normal): 
+[105] (Heading 2): 3.2 Hardware Requirements
+[106] (Normal): Raspberry Pi board: Device controller / processing interface Status: Proposed; integration not verified
+[107] (Normal): Camera module: Acquire eye/retinal images Status: Proposed
+[108] (Normal): Optical lens assembly: Image formation and retinal viewing Status: Proposed; specifications to be confirmed
+[109] (Normal): Illumination: Controlled lighting Status: Proposed; safety review required
+[110] (Normal): Power supply / battery: Portable power Status: To be selected and tested
+[111] (Normal): Enclosure and mount: Stabilise camera and user position Status: Proposed mechanical design
+[112] (Normal): 
+[113] (Heading 2): 3.3 Functional Requirements
+[114] (Normal): FR-01 - Healthcare-worker access: Authorised user signs in to the web interface
+[115] (Normal): FR-02 - Patient association: A scan is linked to the intended patient record
+[116] (Normal): FR-03 - Image upload: Accept a supported retinal image; reject invalid input
+[117] (Normal): FR-04 - AI analysis: Run the model on an uploaded scan
+[118] (Normal): FR-05 - Result display: Show the preliminary category and available score
+[119] (Normal): FR-06 - Report generation: Create a PDF report from scan data
+[120] (Normal): FR-07 - Patient report access: Patient views only their own reports in the app
+[121] (Normal): FR-08 - Record persistence: Store scan and result metadata in PostgreSQL
+[122] (Normal): FR-09 - Hardware acquisition: Capture an image with the Raspberry Pi device (proposed)
+[123] (Normal): FR-10 - Notifications: Notify patient of report availability (if configured)
+[124] (Normal): 
+[125] (Heading 2): 3.4 Non-Functional Requirements
+[126] (Normal): Usability: Clear labels and a simple upload-to-result workflow
+[127] (Normal): Security and privacy: Protect accounts and reports; validate permissions on the server; use test data where possible
+[128] (Normal): Reliability: Handle missing files, invalid formats, API failures and unavailable model weights gracefully
+[129] (Normal): Maintainability: Separate frontend, API, model-processing and report-generation responsibilities
+[130] (Normal): Performance: Measure response time under a defined test setup; targets are not reported as results
+[131] (Normal): Clinical safety: Present outputs as preliminary screening support and advise professional follow-up
+[132] (Normal): 
+[133] (Heading 2): 3.5 Feasibility, Roles and Constraints
+[134] (Normal): Technical feasibility. The stack uses widely adopted web, API, database, AI and mobile technologies. Economic feasibility depends on compute resources, camera optics and hardware assembly costs. Operational feasibility depends on clear user instructions, trained supervision and a safe image-acquisition process. Clinical feasibility has not been established by this academic software prototype.
+[135] (Normal): Roles. The workflow has two user-facing roles: a healthcare worker/administrator who selects a patient and uploads an image, and a patient who views their profile and screening reports. 
+[136] (Heading 2): 3.6 Assumptions and Constraints
+[137] (List Paragraph): The AI checkpoint and preprocessing configuration must be available at runtime, and image quality affects the result.
+[138] (List Paragraph): The Raspberry Pi unit is proposed and subject to assembly and testing; database names must match the deployed schema.
+[139] (Normal): CHAPTER 4
+[140] (Heading 1): DEVELOPMENT TOOLS AND TECHNOLOGIES
+[141] (Heading 2): 4.1 Environment
+[142] (Normal): The project is organised as separate web, mobile and backend components. The backend runs as a Python service exposing REST endpoints [11], the web application communicates with it, and the mobile application provides patient access. Table 4.1 lists the development tools.
+[143] (Normal): Visual Studio Code / Cursor: Code editing and debugging
+[144] (Normal): Python virtual environment: Dependency isolation for backend and model runtime
+[145] (Normal): Uvicorn: Run the FastAPI application locally
+[146] (Normal): Vite: Run the React frontend; proxy /api and /uploads to the backend
+[147] (Normal): PostgreSQL tools: Inspect database availability and schema
+[148] (Normal): Flutter CLI / Android tooling: Build and run the patient mobile app
+[149] (Normal): Git: Track code changes
+[150] (Normal): 
+[151] (Heading 2): 4.2 Libraries and Frameworks
+[152] (Normal): React [8] builds the healthcare-worker web interface from reusable components. The workflow includes selecting a patient, uploading a retinal image and starting the analysis; component-based design keeps upload handling, navigation, result display and report access manageable.
+[153] (Normal): FastAPI and Python [7] provide the backend. In local development the service is started through Uvicorn and exposes routes under the /api path. The upload request sends a patient identifier and image file to POST /api/scans/upload, followed by POST /api/scans/{scan_id}/analyze. JWT [13] carries the authentication claims.
+[154] (Normal): PyTorch and the Vision Transformer. PyTorch [10] loads the checkpoint and runs inference. A Vision Transformer (ViT) [9] represents an image as patches and uses transformer layers to model relationships between patch representations. The configured output classes are Normal, Diabetic Retinopathy, Glaucoma, Cataract and AMD. The exact training dataset, class balance and validation results must be documented from the model-development record; they are not inferred here.
+[155] (Normal): OpenCV and Pillow. OpenCV [12] and Pillow prepare the image for the model: resizing to 224 × 224 pixels, CLAHE contrast enhancement, a circular mask and normalisation. The order and parameters must match those used at inference, because a mismatch with training-time preprocessing can reduce reliability.
+[156] (Normal): PostgreSQL, ReportLab and Flutter. PostgreSQL stores patient identifiers, scan metadata and results with clear relationships and access controls. ReportLab generates the PDF report, which includes only the information needed for follow-up. Flutter and Dart provide the patient application, in which a patient signs in, views their profile and opens their reports. Fig. 4.1 shows the complete technology stack.
+[157] (Normal): 
+[158] (Heading 2): 4.3 Configuration and Deployment Notes
+[159] (Normal): For local development the Vite proxy forwards /api and /uploads requests to the backend, and the frontend client can use a relative base URL so that the proxy handles routing. For deployment, allowed origins (CORS), upload limits, authentication secrets, database credentials, file-storage permissions and HTTPS must be reviewed. Development credentials and file paths must not be committed to source control or copied into a public deployment.
+[160] (Normal): 
+[161] (Heading 2): 4.4 Hardware Modules
+[162] (Normal): The proposed device pairs a Raspberry Pi controller with a camera module, a lens assembly, an illumination source, a battery and an enclosure (Table 4.3). The Raspberry Pi would handle device control and image transfer; whether inference runs on the device or on the backend will be decided and tested during integration. The exact components, camera settings and illumination safety assessment are recorded in Appendix B.
+[163] (Normal): Table 4.3 Proposed hardware modules and their roles
+[164] (Normal): CHAPTER 5
+[165] (Heading 1): DESIGN AND IMPLEMENTATION
+[166] (Heading 2): 5.1 Architecture
+[167] (Normal): VisionCare is a connected screening workflow rather than a standalone classifier (Fig. 5.1). Tier 1, acquisition, is the proposed camera and Raspberry Pi arrangement. Tier 2, processing, validates requests, preprocesses images, runs ViT inference, manages data and builds reports. Tier 3, application, consists of the React healthcare-worker interface and the Flutter patient application.
+[168] (Normal): 
+[169] (Heading 2): 5.2 Module Design
+[170] (Normal): Table 5.1 Main modules
+[171] (Normal): 
+[172] (Normal): The healthcare worker signs in, selects a patient and uploads an image. The frontend sends the patient identifier and file to POST /api/scans/upload; the analysis is then requested through POST /api/scans/{scan_id}/analyze. The complete sequence is shown in Fig. 5.2.
+[173] (Normal): 
+[174] (Heading 2): 5.3 Database Design
+[175] (Normal): PostgreSQL stores user accounts, patients, scans, analysis results and report metadata. Fig. 5.3 shows the conceptual design: a user account owns a patient record, a patient has many scans, and each scan has one analysis result and one report. The exact table and column names are those defined in the backend models.
+[176] (Normal): 
+[177] (Normal): Table 5.2 Conceptual database entities
+[178] (Normal): 
+[179] (Heading 2): 5.4 Algorithms
+[180] (Heading 3): 5.4.1 AI Image-Analysis Workflow
+[181] (Normal): Fig. 5.4 shows the screening workflow. Before analysis the server checks that a file was provided, that its type and size are supported and that the scan belongs to a valid patient; invalid requests return clear errors. Preprocessing then follows Table 5.2.
+[182] (Normal): 
+[183] (Normal): Fig. 5.4 AI screening workflow from image submission to report
+[184] (Normal): Table 5.3 AI input and preprocessing specification
+[185] (Normal): 
+[186] (Normal): The checkpoint best_model.pth is loaded from the project’s weights directory and the output is mapped to one of the five classes. The class order must match the training label mapping, and the preprocessing sequence must match training; otherwise labels can be misleading even when scores are valid. The score is a relative model output, not a calibrated probability, and low-quality or non-retinal images may give unreliable outputs. Every result and report therefore states that it is preliminary and needs professional interpretation.
+[187] (Heading 3): 5.4.2 Authentication and Authorisation
+[188] (Normal): JWT-based authentication [13] is used. The backend verifies the token on every protected request, protects patient-specific endpoints and allows a patient to access only their own records (Fig. 5.5). It does not trust a patient ID supplied by the client without checking permission.
+[189] (Normal): 
+[190] (Normal): Fig. 5.5 Patient report access and authorisation flow
+[191] (Heading 2): 5.5 Implementation
+[192] (Normal): PDF reports. ReportLab produces a report containing the scan reference, date, preliminary class, model information and a clear disclaimer. It avoids unsupported wording such as “confirmed diagnosis” or an unverified accuracy figure.
+[193] (Normal): Mobile application. The Flutter app lets a patient sign in, request the report list, select a report and view its details or PDF. It handles empty states, expired sessions and network errors; access control is enforced by the API, not only by the interface.
+[194] (Normal): Configuration. In development, the Vite proxy forwards /api and /uploads to the Uvicorn backend. Deployment requires reviewed secrets, allowed origins, upload limits, HTTPS and restricted file permissions; credentials are kept in environment configuration, not source code.
+[195] (Normal): Security and privacy. Patient-linked endpoints require authentication; uploaded images and PDFs are not exposed through guessable paths; file type and size are validated; demonstrations use de-identified or synthetic data; and logs avoid sensitive patient information.
+[196] (Normal): Proposed hardware. Fig. 5.6 shows the planned acquisition unit. It is not assembled or integrated, and a software demonstration with uploaded images does not show that the proposed camera can capture clinically useful retinal images.
+[197] (Normal): 
+[198] (Normal): Fig. 5.6 Proposed Raspberry Pi hardware arrangement (not yet integrated)
+[199] (Normal): Hardware status. Assembly and integration remain subject to budget, component availability, optical alignment, illumination safety and image-quality testing. The software upload route is the input path that can be tested today.
+[200] (Heading 2): 5.6 Snapshots
+[201] (Normal): Insert snapshots of the backend started with Uvicorn and the relevant configuration here.
+[202] (Normal): 
+[203] (Normal): Fig. 5.7 Backend service started with Uvicorn
+[204] (Normal): CHAPTER 6
+[205] (Heading 1): TESTING AND RESULTS
+[206] (Heading 2): 6.1 Test Plan
+[207] (Normal): Testing verifies that each implemented function behaves as expected and that data stays correctly associated with the patient and scan. Functional testing is separate from model evaluation, security testing and clinical validation. Levels are: unit, API, integration, UI, security, model evaluation and hardware testing. Fig. 6.1 shows the procedure and Table 6.1 lists the test cases.
+[208] (Normal): 
+[209] (Normal): Fig. 6.1 Testing and validation workflow
+[210] (Normal): Table 6.1 Test cases
+[211] (Normal): 
+[212] (Heading 2): 6.2 Test Results
+[213] (Normal): No accuracy, latency or success-rate figure is reported, because a complete, reproducible result set was not available when this report was prepared. Table 6.2 states what evidence exists and how each area is treated; observed outcomes will replace the status entries after the tests are executed.
+[214] (Normal): Table 6.2 Evidence status summary
+[215] (Normal): 
+[216] (Normal): Table 6.3 Model evaluation metrics
+[217] (Normal): 
+[218] (Heading 2): 6.3 Performance
+[219] (Normal): When a labelled test set is available, the model will be evaluated with a confusion matrix and per-class precision, recall and F1-score, because overall accuracy alone can hide poor performance on under-represented classes. The report will state the number of test images per class, how the test set was separated from training data, the preprocessing details, checkpoint version and evaluation date, and will not tune the model against the final test set. Inference time will be reported with hardware, batch size and the stages included.
+[220] (Normal): Test levels: unit (preprocessing, file validation, class-label mapping, report formatting); API (upload, analysis, report retrieval, error responses); integration (React, FastAPI, PostgreSQL, model and Flutter); UI (navigation, validation, error messages); security (unauthorised access denied, no cross-patient access); model evaluation (held-out labelled data); and hardware (acquisition, focus, illumination, repeatability, after integration only).
+[221] (Heading 2): 6.4 Limitations
+[222] (List Paragraph): The physical device is not integrated, so image capture quality and optical alignment are unverified.
+[223] (List Paragraph): Model accuracy cannot be inferred from the existence of a checkpoint.
+[224] (List Paragraph): Results on a few examples would not establish clinical validity or generalisation to other cameras and populations.
+[225] (Normal): CHAPTER 7
+[226] (Heading 1): SNAPSHOTS
+[227] (Heading 2): 7.1 Components
+[228] (Normal): Insert real photographs of the available hardware. If the device is not yet assembled, keep the status as pending and do not label a drawing as a photograph of the prototype.
+[229] (Normal): 
+[230] (Normal):             Fig. 7.1 Proposed hardware components (Raspberry Pi, camera, optics, illumination)
+[231] (Heading 2): 7.2 Working
+[232] (List Paragraph): Start the backend service and confirm that it is running.
+[233] (List Paragraph): Start the React web application and open the login page.
+[234] (List Paragraph): Sign in with a test account and open the healthcare-worker dashboard.
+[235] (List Paragraph): Select a test patient, upload a suitable test retinal image and run the analysis.
+[236] (List Paragraph): Review the preliminary result and generate or open the PDF report.
+[237] (List Paragraph): Sign in to the mobile app with a test patient account and open the matching report.
+[238] (List Paragraph): 
+[239] (List Paragraph): 
+[240] (Heading 2): 7.3 Screenshots
+[241] (Normal): The figures below were captured from the running VisionCare application using test data.
+[242] (Normal): 
+[243] (Normal): Fig. 7.2 Web application welcome screen
+[244] (Normal): 
+[245] (Normal): 
+[246] (Normal): 
+[247] (Normal): Fig. 7.3 Healthcare-worker dashboard
+[248] (Normal): 
+[249] (Normal): 
+[250] (Normal): Fig. 7.4 Retinal (fundus) image upload screen
+[251] (Normal): 
+[252] (Normal): Fig. 7.5 AI screening result with class confidence scores
+[253] (Normal): 
+[254] (Normal): 
+[255] (Normal): 
+[256] (Normal): Fig. 7.6 Generated PDF screening report
+[257] (Normal): 
+[258] (Normal): Fig. 7.7 Patient mobile application welcome screen
+[259] (Normal): 
+[260] (Normal): 
+[261] (Normal): Fig. 7.8 Patient report list and report detail
+[262] (Normal): CHAPTER 8
+[263] (Heading 1): ADVANTAGES AND DISADVANTAGES
+[264] (Heading 2): 8.1 Advantages
+[265] (List Paragraph): Connected workflow. Combines a web interface, AI workflow, backend and patient mobile app in one project.
+[266] (List Paragraph): Structured handling. Organises retinal images and preliminary screening reports against patient records.
+[267] (List Paragraph): Modular design. Software components can be tested and maintained independently.
+[268] (List Paragraph): Patient access. Reports are available beyond the original upload interface.
+[269] (List Paragraph): Portable concept. Retains a Raspberry Pi-based acquisition design for future work.
+[270] (Heading 2): 8.2 Disadvantages
+[271] (List Paragraph): Hardware not integrated. Real camera capture and device-level operation are unverified.
+[272] (List Paragraph): No verified accuracy figures. Performance must be evaluated on a labelled, held-out dataset.
+[273] (List Paragraph): Image-quality dependence. Focus, illumination and camera variation can affect predictions.
+[274] (List Paragraph): Clinical validity not established. AI output may be wrong and needs professional oversight.
+[275] (List Paragraph): Security review needed. Roles, access controls, file permissions and HTTPS require end-to-end testing.
+[276] (Heading 2): 8.3 Applications
+[277] (Normal): Potential settings include supervised screening programmes, healthcare camps, academic demonstrations and remote report-sharing workflows. These are potential uses, not claims of deployment or clinical approval; any real-world use needs suitable image quality, privacy safeguards, regulatory review and professional oversight.
+[278] (Normal): Hardware not integrated: Complete assembly and run documented capture tests
+[279] (Normal): No verified accuracy figures: Evaluate on a labelled, held-out dataset with per-class metrics
+[280] (Normal): Image-quality dependence: Add image-quality checks and test across conditions
+[281] (Normal): Clinical validity not established: Use professional oversight and obtain clinical validation
+[282] (Normal): Schema and security need review: Export and review the live schema; test roles, permissions and HTTPS
+[283] (Normal): 
+[284] (Heading 2): 8.4 Conclusion
+[285] (Normal): VisionCare proposes a portable smart retinal screening system that connects image acquisition, AI-assisted classification and digital healthcare management. Its software combines React, FastAPI/Python, PyTorch, PostgreSQL, Flutter and PDF report generation so that a healthcare worker can submit an image, obtain a preliminary classification and make a report available to the patient.
+[286] (Normal): The Raspberry Pi-based hardware is retained as a proposed component, and the report avoids unsupported accuracy or clinical claims, because a working software pipeline, a model checkpoint and a proposed camera device are different levels of evidence. VisionCare should be treated as a preliminary screening-support prototype and not as a replacement for professional eye examination. With further testing, validation and hardware integration it can provide a basis for research into accessible retinal screening.
+[287] (Heading 1): 
+[288] (Heading 1): 
+[289] (Heading 1): 
+[290] (Heading 1): 
+[291] (Heading 1): 
+[292] (Heading 1): 
+[293] (Normal): 
+[294] (Heading 1): 
+[295] (Normal): 
+[296] (Heading 1): FUTURE SCOPE
+[297] (List Paragraph): Hardware completion. Assemble the Raspberry Pi unit and record components, camera settings, capture distance, focus procedure and illumination; test repeatability under supervision.
+[298] (List Paragraph): Model validation. Evaluate on an independent labelled test set with per-class precision, recall, F1-score, confusion matrix and sample counts; assess calibration, failure cases and external validation.
+[299] (List Paragraph): Explainability and quality checks. Investigate validated visual explanations and input-quality checks that ask for a new capture instead of giving an overconfident output.
+[300] (List Paragraph): Notifications and follow-up. Notify patients when reports are ready, with attention to consent and privacy, and add appointment or referral support.
+[301] (List Paragraph): Deployment and security. Use HTTPS, managed secrets, backups, access logging, rate limits, secure file storage and a retention policy.
+[302] (List Paragraph): Clinical and regulatory evaluation. Any use beyond an academic prototype needs healthcare-professional evaluation, suitable datasets and regulatory compliance.
+[303] (Heading 1): REFERENCES
+[304] (Normal): [1]	P. Wankhede, T. Bhusari, V. Tammewar, R. Agrawal, C. Dhule and N. C. Morris, “IoT & AI-ML Based Portable Non-Contact Retinal Imaging for Glaucoma and Eye Disease Monitoring at Home,” in Proc. 2025 12th Int. Conf. Emerging Trends in Engineering & Technology – Signal and Information Processing (ICETET-SIP), Nagpur, India, 2025.
+[305] (Normal): [2]	V. Gulshan, L. Peng, M. Coram et al., “Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs,” JAMA, vol. 316, no. 22, pp. 2402–2410, 2016.
+[306] (Normal): [3]	D. S. W. Ting, L. R. Pasquale, L. Peng et al., “Artificial Intelligence and Deep Learning in Ophthalmology,” Br. J. Ophthalmol., vol. 103, no. 2, pp. 167–175, 2019.
+[307] (Normal): [4]	Z. Zhou, X. Chen, E. Li, L. Zeng, K. Luo and J. Zhang, “Edge Intelligence: Paving the Last Mile of Artificial Intelligence with Edge Computing,” Proc. IEEE, vol. 107, no. 8, 2019.
+[308] (Normal): [5]	J. De Fauw, J. R. Ledsam, B. Romera-Paredes et al., “Clinically Applicable Deep Learning for Diagnosis and Referral in Retinal Disease,” Nat. Med., vol. 24, pp. 1342–1350, 2018.
+[309] (Normal): [6]	P. Rajpurkar, J. Irvin, K. Zhu et al., “CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning,” arXiv:1711.05225, 2017.
+[310] (Normal): [7]	FastAPI documentation. [Online]. Available: https://fastapi.tiangolo.com
+[311] (Normal): [8]	React documentation. [Online]. Available: https://react.dev
+[312] (Normal): [9]	A. Dosovitskiy et al., “An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,” in Proc. Int. Conf. Learning Representations (ICLR), 2021.
+[313] (Normal): [10]	A. Paszke et al., “PyTorch: An Imperative Style, High-Performance Deep Learning Library,” in Advances in Neural Information Processing Systems, vol. 32, 2019.
+[314] (Normal): [11]	R. T. Fielding, “Architectural Styles and the Design of Network-based Software Architectures,” Ph.D. dissertation, Univ. California, Irvine, 2000.
+[315] (Normal): [12]	G. Bradski, “The OpenCV Library,” Dr. Dobb’s Journal of Software Tools, 2000.
+[316] (Heading 1): APPENDICES
+[317] (Heading 2): Appendix A: Software Requirements
+[318] (Normal): Backend runtime: Python environment with the dependencies of the backend
+[319] (Normal): API server: Uvicorn running the FastAPI application
+[320] (Normal): Frontend: React application served by Vite during development
+[321] (Normal): AI framework: PyTorch and compatible checkpoint dependencies
+[322] (Normal): Image processing / PDF: OpenCV, Pillow; ReportLab
+[323] (Normal): Database: PostgreSQL service with configured credentials
+[324] (Normal): Mobile: Flutter SDK and a supported Android/iOS target
+[325] (Normal): Model file / secrets: weights/best_model.pth (record hash, class mapping); secrets kept outside source code
+[326] (Normal): 
+[327] (Normal): Local development command (adjust paths to the machine; not for public deployment):
+[328] (Normal): "D:\VisionCare\backend\venv\Scripts\python.exe" -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+[329] (Heading 2): Appendix B: Proposed Hardware Requirements
+[330] (Normal): Table B.1 Proposed hardware record (to be completed during assembly)
+[331] (Normal): 
+[332] (Normal): 
+[333] (Normal): 
+[334] (Heading 2): Appendix C: Test Record Template
+[335] (Normal): Test ID: ______________________________
+[336] (Normal): Date / Build: ______________________________
+[337] (Normal): Input / Conditions: ______________________________
+[338] (Normal): Expected result: ______________________________
+[339] (Normal): Observed result: ______________________________
+[340] (Normal): Status: ______________________________
+[341] (Normal): 

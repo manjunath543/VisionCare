@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "410605003813",
+    "project_id": "vision-project-fedc3",
+    "storage_bucket": "vision-project-fedc3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:410605003813:android:46c96bc1f6435141144bcc",
+        "android_client_info": {
+          "package_name": "com.visioncare.visioncare_patient"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDx5IyG9g-uDDH2yUUnNChST7Sxr3PKBUI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

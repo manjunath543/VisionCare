@@ -1,0 +1,39 @@
+# Virtual environments & Python caches
+venv/
+.venv/
+**/venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Node & frontend build
+node_modules/
+**/node_modules/
+admin-web/dist/
+
+# Bundled Flutter SDK & build artifacts
+flutter/
+VisionCare/mobile/build/
+VisionCare/mobile/.dart_tool/
+VisionCare/mobile/android/.gradle/
+VisionCare/mobile/android/.kotlin/
+VisionCare/mobile/android/local.properties
+*.apk
+
+# Large dataset & model weights (>100 MB GitHub limit)
+VisionCare/dataset/
+VisionCare/weights/*.pth
+*.zip
+
+# Secrets & environment files
+.env
+**/.env
+firebase-service-account.json
+**/firebase-service-account.json
+
+# Generated runtime uploads & temporary test outputs
+VisionCare/backend/uploads/retina/*
+VisionCare/backend/uploads/reports/*
+!VisionCare/backend/uploads/reports/.gitkeep

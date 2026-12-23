@@ -1,0 +1,187 @@
+=== TABLE 1 ===
+Row 0: Contents | Page
+Row 1: Acknowledgement | 
+Row 2: Abstract | 
+Row 3: Table of Contents | 
+Row 4: List of Figures | 
+Row 5: List of Tables | 
+Row 6: Chapter 1 - Introduction | 
+Row 7: 1.1 Problem Statement | 
+Row 8: 1.2 Motivation | 
+Row 9: 1.3 Objectives | 
+Row 10: 1.4 Scope | 
+Row 11: 1.5 Organisation | 
+Row 12: Chapter 2 - Literature Survey | 
+Row 13: 2.1 Existing Systems | 
+Row 14: 2.2 Comparative Analysis | 
+Row 15: 2.3 Research Gap and Summary | 
+Row 16: Chapter 3 - System Requirements | 
+Row 17: 3.1 Software Requirements | 
+Row 18: 3.2 Hardware Requirements | 
+Row 19: 3.3 Functional Requirements | 
+Row 20: 3.4 Non-Functional Requirements | 
+Row 21: 3.5 Feasibility, Roles and Constraints | 
+Row 22: 3.6 Assumptions and Constraints | 
+Row 23: Chapter 4 - Development Tools and Technologies | 
+Row 24: 4.1 Environment | 
+Row 25: 4.2 Libraries and Frameworks | 
+Row 26: 4.3 Configuration and Deployment Notes | 
+Row 27: 4.4 Hardware Modules | 
+Row 28: Chapter 5 - Design and Implementation | 
+Row 29: 5.1 Architecture | 
+Row 30: 5.2 Module Design | 
+Row 31: 5.3 Database Design | 
+Row 32: 5.4 Algorithms | 
+Row 33: 5.5 Implementation | 
+Row 34: 5.6 Snapshots | 
+Row 35: Chapter 6 - Testing and Results | 
+Row 36: 6.1 Test Plan | 
+Row 37: 6.2 Test Results | 
+Row 38: 6.3 Performance | 
+Row 39: 6.4 Limitations | 
+Row 40: Chapter 7 - Snapshots and Working | 
+Row 41: 7.1 Components | 
+Row 42: 7.2 Working | 
+Row 43: 7.3 Screenshots | 
+Row 44: Chapter 8 - Advantages, Disadvantages and Conclusion | 
+Row 45: 8.1 Advantages | 
+Row 46: 8.2 Disadvantages | 
+Row 47: 8.3 Applications | 
+Row 48: 8.4 Conclusion | 
+Row 49: Future Scope | 
+Row 50: References | 
+Row 51: Appendices | 
+
+=== TABLE 2 ===
+Row 0: Fig. No. | Description | Page No.
+Row 1: 4.1 | VisionCare technology stack | 
+Row 2: 5.1 | Three-layer system architecture | 
+Row 3: 5.2 | Scan and report sequence | 
+Row 4: 5.3 | Conceptual database design | 
+Row 5: 5.4 | AI screening workflow | 
+Row 6: 5.5 | Patient report access and authorisation flow | 
+Row 7: 5.6 | Proposed Raspberry Pi hardware arrangement | 
+Row 8: 5.7 | Backend service screenshot placeholder | 
+Row 9: 5.8 | Development configuration screenshot placeholder | 
+Row 10: 6.1 | Testing and validation workflow | 
+Row 11: 7.1 | Proposed hardware components | 
+Row 12: 7.2 | Web application welcome screen | 
+Row 13: 7.3 | Healthcare-worker dashboard | 
+Row 14: 7.4 | Retinal image upload interface | 
+Row 15: 7.5 | AI screening result interface | 
+Row 16: 7.6 | Generated PDF screening report | 
+Row 17: 7.7 | Patient mobile application welcome screen | 
+Row 18: 7.8 | Patient report list and detail placeholder | 
+
+=== TABLE 3 ===
+Row 0: Table No. | Description | Page No.
+Row 1: 2.2 | Summary of selected related work | 
+Row 2: 4.3 | Proposed hardware modules and their roles | 
+Row 3: 5.1 | Main modules | 
+Row 4: 5.2 | Conceptual database entities | 
+Row 5: 5.3 | AI input and preprocessing specification | 
+Row 6: 6.1 | Test cases | 
+Row 7: 6.2 | Evidence status summary | 
+Row 8: 6.3 | Model evaluation metrics | 
+Row 9: B.1 | Proposed hardware record | 
+
+=== TABLE 4 ===
+Row 0: Reference | Main topic | Relevance to VisionCare | Caution
+Row 1: Wankhede et al. [1] | IoT and AI/ML portable retinal imaging | Closest inspiration for a portable, connected screening concept | Hardware and results are not reproduced without evidence
+Row 2: Gulshan et al. [2] | Deep-learning detection of diabetic retinopathy | Shows potential of retinal-image classification | Published validation does not establish VisionCare’s accuracy
+Row 3: Ting et al. [3] | AI and deep learning in ophthalmology | Broader ophthalmology context | Clinical use needs validation and oversight
+Row 4: Zhou et al. [4] | Edge intelligence | Supports near-device processing discussion | Inference location must match the deployed system
+Row 5: De Fauw et al. [5] | Deep learning for retinal diagnosis and referral | Links AI analysis with referral workflows | Screening support is not a substitute for professional care
+Row 6: Rajpurkar et al. [6] | Deep learning on chest X-rays | General medical-imaging context | Not a retinal-disease study
+
+=== TABLE 5 ===
+Row 0: Module | Role
+Row 1: Raspberry Pi board | Device controller / processing interface (Proposed; integration not verified)
+Row 2: Camera module | Acquire eye/retinal images (Proposed)
+Row 3: Optical lens assembly | Image formation and retinal viewing (Proposed; specifications to be confirmed)
+Row 4: Illumination | Controlled lighting (Proposed; safety review required)
+Row 5: Power supply / battery | Portable power (To be selected and tested)
+Row 6: Enclosure and mount | Stabilise camera and user position (Proposed mechanical design)
+
+=== TABLE 6 ===
+Row 0: Module | Responsibilities | Input / output
+Row 1: Healthcare-worker web | Patient selection, upload, analysis request, result display | Patient ID and image → scan status / result
+Row 2: Backend API | Validate requests, manage files, connect services | HTTP requests → structured responses
+Row 3: Image preprocessing | Prepare image for the model | Uploaded image → normalised tensor
+Row 4: AI inference | Load checkpoint and classify | Preprocessed image → class and score
+Row 5: Database layer | Persist patient, scan and result metadata | Records → retrievable scan data
+Row 6: PDF reporting | Create a readable screening report | Scan and prediction → PDF
+Row 7: Patient mobile app | Show profile and reports for the signed-in patient | Authenticated patient → own reports
+Row 8: Proposed hardware | Capture image via camera and optics | Physical capture → image to software
+
+=== TABLE 7 ===
+Row 0: Entity | Information stored | Notes
+Row 1: User / account | Login identifier, role, account status | Passwords stored only as hashes
+Row 2: Patient | Patient ID and approved profile fields | Linked to a user account
+Row 3: Scan | Scan ID, patient reference, file path, timestamp, status | One patient has many scans
+Row 4: Analysis result | Scan reference, predicted class, score | One result per scan
+Row 5: Report | Report path, creation time, scan reference | Generated as PDF
+Row 6: Notification (optional) | Patient reference, delivery status, timestamp | Only if the feature is implemented
+
+=== TABLE 8 ===
+Row 0: Step | Specification
+Row 1: Resize | Image resized to 224 × 224 pixels
+Row 2: Contrast enhancement | CLAHE [14] to improve local contrast
+Row 3: Circular mask | Emphasise the fundus field and reduce irrelevant borders
+Row 4: Normalisation | Pixel values scaled to the range expected by the model
+Row 5: Output classes | Normal, Diabetic Retinopathy, Glaucoma, Cataract, AMD
+
+=== TABLE 9 ===
+Row 0: [ Insert screenshot / photograph here ] Terminal showing the FastAPI service running on port 8000
+
+=== TABLE 10 ===
+Row 0: ID | Scenario | Expected result | Status
+Row 1: TC-01 | Upload valid image for valid patient | File accepted; scan reference returned | To be recorded
+Row 2: TC-02 | Submit request without an image | Rejected with validation error | To be recorded
+Row 3: TC-03 | Upload unsupported or malformed file | File rejected safely | To be recorded
+Row 4: TC-04 | Analyse a valid uploaded scan | Response contains expected result fields | To be recorded
+Row 5: TC-05 | Analyse unknown scan ID | Controlled not-found error | To be recorded
+Row 6: TC-06 | Generate or retrieve a report | PDF opens and matches the scan | To be recorded
+Row 7: TC-07 | Patient requests own report | Report returned | To be recorded
+Row 8: TC-08 | Patient requests another patient’s report | Access denied | To be recorded
+Row 9: TC-09 | Database service unavailable | Error handled; no false success | To be recorded
+Row 10: TC-10 | Model checkpoint unavailable | Fails safely with operational error | To be recorded
+Row 11: TC-11 | Low-quality or non-retinal image | Handled safely; result not shown as certain | To be recorded
+Row 12: TC-12 | Raspberry Pi camera acquisition | Image captured and transferred | Pending hardware
+
+=== TABLE 11 ===
+Row 0: Area | Evidence available | Treatment in this report
+Row 1: Web and upload flow | React upload workflow and endpoints described | Documented; add screenshots and logs
+Row 2: Backend and API | FastAPI workflow and local startup known | Verify endpoints and responses
+Row 3: AI checkpoint | best_model.pth identified | Configured model described; no accuracy claimed
+Row 4: Preprocessing | Resize, CLAHE, mask, normalisation described | Confirm sequence against code
+Row 5: Database | PostgreSQL identified | Confirm schema and persistence
+Row 6: Mobile app and PDF | Flutter app and ReportLab identified | Add screenshots; verify authorisation
+Row 7: Raspberry Pi hardware | Proposed arrangement only | Integration pending
+Row 8: Clinical validation | None supplied | Not established
+
+=== TABLE 12 ===
+Row 0: Metric | Meaning | Interpretation
+Row 1: Accuracy | Correct predictions / all predictions | Misleading when class counts are imbalanced
+Row 2: Precision | True positives / predicted positives | How often a predicted class is correct
+Row 3: Recall (sensitivity) | True positives / actual positives | How many cases of a class are detected
+Row 4: F1-score | Harmonic mean of precision and recall | Balances precision and recall
+Row 5: Confusion matrix | Counts of true vs predicted classes | Shows which classes are confused
+Row 6: Inference time | Elapsed time for a defined inference | State hardware, batch size, stages included
+
+=== TABLE 13 ===
+Row 0: [ Insert screenshot / photograph here ] Photograph of the available components, each item captioned accurately
+
+=== TABLE 14 ===
+Row 0: [ Insert screenshot / photograph here ] Report list or detail screen in the app
+
+=== TABLE 15 ===
+Row 0: Component | Role | To record
+Row 1: Raspberry Pi board | Controller / processing interface | Model, OS image, interfaces
+Row 2: Camera module | Image capture | Model, resolution, settings
+Row 3: Optical lens | Retinal image formation | Lens specification, mounting geometry
+Row 4: Illumination | Controlled light | Type, power, position, safety assessment
+Row 5: Enclosure / mount | Mechanical stability | Dimensions, material, positioning
+Row 6: Power system | Portable operation | Battery type, runtime, charging
+Row 7: Connectivity | Image transfer | Wi-Fi/USB details, security
+

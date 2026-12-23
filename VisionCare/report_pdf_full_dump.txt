@@ -1,0 +1,2194 @@
+=== PAGE 1 ===
+ACKNOWLEDGEMENT  
+We are indebted to our Principal Dr. V. A. Kulkarni and management of KLS VDIT for 
+providing an environment with all facilities that helped us in completing the major project.  
+We are extremely grateful to Dr. Venkatesh Shankar, HoD from the Department of Computer 
+Science and Engineering ,for his moral support ,encouragement, valuable guidance and insightful 
+suggestions throughout our work.  
+We express our sincere gratitude to our project guide Prof. Farzana Nadaf, Department of 
+Computer Science and Engineering, for the constant support, expert guidance, valuable 
+suggestions, and encouragement provided throughout the development of this project.  
+Their continuous motivation and constructive feedback were instrumental in the successful 
+completion of our work. We thank all the teaching and non-teaching staff of the Department of 
+Computer Science and Engineering for their kind help. Finally, we extend our appreciation to our 
+team members for their collaboration, dedication, and team spirit which made this project a 
+success.  
+                                                                                       
+ 
+ 
+ 
+                                                                                                   Samprada Shindhe - 2VD23CS060 
+                                                                                                   Shifa Ansari - 2VD23CS064  
+                                                                                                   Srushti Hallikeri - 2VD23CS074  
+                                                                                                    Suchitra Basidoni - 2VD23CS075 
+                                                                                                                               i 
+
+
+=== PAGE 2 ===
+ABSTRACT  
+The rapid growth of Internet of Things (IoT) devices has increased the demand for low-latency, real-
+time, and efficient data processing. Traditional cloud-centric approaches often suffer from high 
+latency, bandwidth consumption, and increased dependence on centralized cloud resources. Fog 
+computing addresses these limitations by bringing computation, storage, and services closer to IoT and 
+edge devices. However, efficient resource management in fog environments remains challenging due 
+to dynamic workloads, resource heterogeneity, network conditions, and the need for real-time 
+decision-making. 
+This project presents AIRO-Fog, an adaptive and intelligent three-tier fog computing framework 
+consisting of IoT/edge devices, fog nodes, and a cloud layer. The framework uses a lightweight 
+adaptive decision mechanism to determine whether requests should be processed locally at the fog 
+node or forwarded to the cloud. Key parameters such as CPU utilization, memory availability, latency, 
+and resource conditions are considered for efficient task placement and resource orchestration. The 
+system also incorporates popularity-based caching, where frequently requested files are cached at fog 
+nodes after a configurable request threshold, thereby reducing repeated cloud access and improving 
+response time. 
+The proposed framework is implemented using Python, FastAPI, and SQLite, with fog nodes operating 
+over a local network using a Windows Mobile Hotspot. Subnet-based access control and ARP-based 
+device discovery provide controlled and efficient device communication, while WebSocket-based 
+dashboards enable real-time monitoring of system resources and activities. By combining adaptive 
+resource orchestration, local processing, and intelligent caching, AIRO-Fog aims to reduce cloud 
+dependency, minimize latency and bandwidth usage, improve resource utilization, and provide a 
+scalable and easily deployable solution for IoT applications. 
+ 
+ 
+ 
+ 
+                                                                                                                                                                                     ii 
+
+
+=== PAGE 3 ===
+TABLE OF CONTENTS 
+CHAPTER NO                          CONTENTS                                                                   PAGE  NO 
+ 
+                               Acknowledgement 
+i 
+ 
+                            Abstract 
+ii 
+ 
+                            Table of Contents 
+iii 
+ 
+                            List of Figures 
+v 
+ 
+                            List of Tables 
+vi 
+Chapter 1: 
+                                Introduction     
+ 
+ 
+ 
+ 
+ 
+                                        
+1.1  Problem Statement       
+ 
+ 
+ 
+1                                      
+1.2 Motivation               
+ 
+ 
+ 
+ 
+2                                      
+1.3  Objectives          
+ 
+ 
+ 
+ 
+3                                      
+1.4  Scope     
+ 
+ 
+ 
+ 
+ 
+3 
+1.5 Organization      
+ 
+ 
+ 
+ 
+4                                      
+Chapter 2: 
+                             Literature Survey                                                          
+2.1 Existing Systems                                                                  5                           
+2.2 Comparative Analysis                                                         8 
+2.3 Summary                                                                               9 
+ 
+Chapter 3: 
+                             System Requirements 
+3.1 Software Requirements                                                     10 
+3.2 Hardware Requirements                                                   11 
+3.3 Functional Requirements 
+ 
+ 
+             12 
+3.4 Non-Functional Requirements 
+13 
+Chapter 4: 
+                             Development Tools 
+4.1 Environment 
+ 
+ 
+ 
+ 
+ 
+14 
+4.2 Libraries 
+ 
+ 
+ 
+ 
+ 
+15 
+4.3 Hardware Modules 
+ 
+ 
+ 
+ 
+16 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PAGE 4 ===
+ 
+Chapter 5: 
+                              Design and Implementation 
+5.1 Architecture 
+ 
+ 
+ 
+ 
+            17 
+5.2 Module Design  
+ 
+ 
+ 
+ 
+18 
+5.3 Database Design 
+ 
+ 
+ 
+ 
+20 
+5.4 Algorithms 
+ 
+ 
+ 
+ 
+ 
+21 
+5.5 Implementation 
+ 
+ 
+ 
+ 
+24 
+5.6 Snapshots 
+25 
+Chapter 6: 
+                             Testing and Results 
+6.1 Test Plan 
+ 
+ 
+ 
+ 
+ 
+27 
+6.2 Test Results 
+ 
+ 
+ 
+ 
+ 
+28 
+6.3 Performance 
+ 
+ 
+ 
+ 
+ 
+29 
+6.4 Limitations 
+30 
+Chapter 7: 
+                              Snapshots 
+7.1 Components                            
+ 
+ 
+ 
+31 
+7.2 Working 
+ 
+ 
+ 
+ 
+ 
+31 
+7.3 Screenshots 
+32 
+Chapter 8: 
+                             Advantages and Disadvantages 
+8.1 Advantages 
+ 
+ 
+ 
+ 
+ 
+37 
+8.2 Disadvantages  
+ 
+ 
+ 
+ 
+37 
+8.3 Conclusion 
+38 
+Future Scope 
+39 
+References 
+40 
+Appendices 
+Appendix A: Python Package Requirements 
+ 
+42 
+Appendix B: Configuration Parameters 
+ 
+ 
+43 
+Appendix C: Procedure to Install and Run 
+44 
+
+
+=== PAGE 5 ===
+LIST OF FIGURES 
+Fig No. 
+Description 
+Page No. 
+5.1 
+Three-tier architecture of AIRO-Fog 
+18 
+5.2 
+Deployment topology: fog nodes with their own hotspots  
+                       the Cloud host and the Main Dashboard 
+19 
+5.3 
+Internal components of a Fog node 
+20 
+5.4 
+Logical database schema of the Cloud and Fog databases 22 
+5.5 
+Flowchart of the popularity-based caching algorithm 
+23 
+5.6 
+Flowchart of resource-based orchestration 
+24 
+5.7 
+Access control and device discovery flow 
+25 
+5.8 
+Cloud service started with Uvicorn 
+26 
+5.9 
+Fog node service started with Uvicorn 
+26 
+5.10 
+Contents of the configuration file config.py 
+27 
+7.1 
+Fog node laptop hosting the Windows Mobile Hotspot 
+32 
+7.2 
+QR code for Edge Client onboarding 
+33 
+7.3 
+Edge Client interface on a smartphone 
+34 
+7.4 
+Fog node dashboard with resource metrics 
+35 
+7.5 
+Connected devices discovered through ARP 
+35 
+7.6 
+Cache hit and miss events on the Fog dashboard 
+36 
+7.7 
+Main Dashboard showing Cloud and latency graph 
+36 
+7.8 
+Main Dashboard showing Fog nodes 
+37 
+
+
+=== PAGE 6 ===
+LIST OF TABLES 
+Table No. Description 
+Page No. 
+2.2 
+Comparison of existing approaches with  
+                   AIRO-Fog 
+9 
+4.3 
+Hardware modules and their roles 
+17 
+5.1 
+Communication channels 
+19 
+5.2 
+Summary of modules 
+20 
+5.3 
+Description of database tables 
+22 
+6.1 
+Test cases 
+28-29 
+6.2 
+Observed results of the test cases 
+29 
+6.3 
+Performance measurements 
+30 
+ 
+
+
+=== PAGE 7 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+1 
+ 
+ 
+CHAPTER 1 
+INTRODUCTION 
+The number of devices that sense, compute and communicate has grown far beyond what 
+centralised infrastructure was originally designed for. Smartphones, sensor nodes, wearables 
+and embedded boards continuously generate data, and the conventional approach has been to 
+push all of it to a remote cloud for storage and processing [1]. This model is simple to build 
+but it places every request on the wide-area path to the data centre, which adds latency, 
+consumes bandwidth and makes the whole service depend on a single remote location. 
+Fog computing addresses this by placing small computing and storage nodes close to the 
+devices that need them, so that part of the work is done at the network edge and only the 
+necessary traffic travels to the cloud [2][3]. AIRO-Fog is a working three-tier fog computing 
+framework developed in this project. Its three tiers are the Edge/IoT tier (sensor devices and 
+smartphones running a browser-based Edge Client), the Fog tier (laptops that host their own 
+Windows Mobile Hotspot and run a FastAPI fog service) and the Cloud tier (a permanent 
+origin store built on FastAPI and SQLite). Every service in the system is written in Python 3 
+and every dashboard is plain HTML, CSS and JavaScript, so the complete framework can be 
+copied to a new machine, configured through a single file and started within minutes. 
+The framework implements two ideas that together give the project its character. The first is 
+a popularity-based caching algorithm: a fog node does not copy every file it fetches; it 
+promotes a file into its local cache only after the file has been requested more than a 
+configurable number of times. The second is resource-based task orchestration: a lightweight 
+orchestrator reads live CPU and memory utilisation and decides whether a request is handled 
+on the fog node or sent directly to the cloud. Around these two ideas the system adds device 
+discovery, subnet-based access control, QR-code onboarding for new devices and real-time 
+WebSocket dashboards for the cloud, each fog node and the whole network. 
+1.1  Problem Statement 
+In a typical IoT deployment, every sensor reading and every file request from a local device 
+is served by a distant cloud server. When many devices in the same area request the same 
+content, the identical data crosses the wide-area network again and again, response times 
+depend on the quality of the internet link, and the cloud becomes both a bottleneck and a 
+single point of failure. At the same time, a small edge machine cannot cache everything or 
+accept unlimited work: if it blindly stores every file or processes every task, it exhausts its 
+own memory, storage and CPU. 
+ 
+
+
+=== PAGE 8 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+2 
+ 
+ 
+The problem addressed by this project is therefore stated as follows: to design and 
+implement a low-cost, self-contained fog computing framework that serves nearby IoT and 
+edge devices from a local fog node, caches only the content that is genuinely popular, 
+decides at run time whether a task should run on the fog node or in the cloud based on the 
+node's current resource usage, restricts access to authorised local devices, and gives 
+operators a real-time view of devices, resources and data flow across all tiers. 
+1.2 Motivation 
+Several observations motivated this work: 
+ Latency and bandwidth. Repeated requests for the same file from devices on one local 
+network should not repeatedly travel to the cloud. A nearby node that remembers popular 
+content can answer in a fraction of the time and removes redundant traffic from the 
+wide-area link. 
+ Limited edge resources. Fog nodes are ordinary machines with finite CPU, memory and 
+disk. Caching and processing decisions must therefore be selective, which motivates 
+threshold-based promotion and load-aware orchestration instead of cache-everything 
+policies. 
+ Accessibility of the technology. Many fog computing studies rely on simulators or 
+specialised hardware. A framework that runs on common Windows laptops using the 
+built-in Mobile Hotspot, open-source Python libraries and no external cloud account 
+lowers the barrier for students, laboratories and small organisations. 
+ Visibility and control. Operators need to know which devices are connected, how 
+loaded each node is and where each request was served. Real-time dashboards built on 
+WebSockets make this information immediately available. 
+ Security at the edge. A fog node that opens a wireless network must make sure that 
+only devices on that network can use its services; restricting access by subnet at the 
+middleware layer is a simple and effective first line of control. 
+  Scalability and flexibility. As the number of connected IoT devices increases, the 
+system should be able to accommodate additional fog nodes and devices without major 
+architectural changes. A configuration-driven framework allows new nodes to be added 
+easily while maintaining efficient resource utilisation and service availability. 
+  Reliability and service continuity. Depending entirely on a remote cloud server can 
+interrupt services when internet connectivity is unstable. By handling requests locally at 
+the fog layer and forwarding only necessary tasks to the cloud, AIRO-Fog aims to 
+maintain faster and more reliable service for nearby devices. 
+ 
+
+
+=== PAGE 9 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+3 
+ 
+ 
+1.3 Objectives 
+The objectives of the project are: 
+• 
+To design and implement a three-tier Edge/IoT, Fog, and Cloud architecture with 
+independent network-addressable services, where the Cloud acts as the permanent 
+storage for files and sensor data using SQLite, while Fog nodes host local networks 
+through Windows Mobile Hotspot, serve edge devices, and maintain local cache 
+databases. 
+• 
+To develop a popularity-based caching algorithm that promotes a file to the fog cache 
+only after a configurable request threshold is crossed. 
+• 
+To develop a resource-based orchestrator that uses CPU and memory thresholds to select 
+between fog-local and direct cloud processing, while enabling device discovery through 
+ARP and ping and enforcing access control using subnet (CIDR) restrictions in 
+middleware. 
+• 
+To provide a browser-based Edge Client with QR-code onboarding for uploading and 
+retrieving files and for sending sensor data. 
+• To build real-time dashboards for the Cloud, each Fog node and a Main Dashboard using 
+WebSockets, and to evaluate the working of the complete system. 
+1.4 Scope 
+ 
+The scope of the AIRO-Fog project is to design and develop a three-tier computing 
+framework consisting of Edge/IoT, Fog, and Cloud layers, where each layer performs 
+specific tasks and communicates with the other layers through network-based services. The 
+framework supports file retrieval and upload, sensor-data upload, popularity-based caching, 
+resource-based task orchestration, device discovery, subnet-based access control, and system 
+monitoring across a Cloud service and two or more Fog nodes running on Windows 
+machines.The system aims to improve data accessibility and resource utilization by 
+processing requests at the Fog layer whenever sufficient resources are available and 
+forwarding them to the Cloud when required. It also identifies frequently requested files and 
+stores them in the local Fog cache to reduce repeated Cloud communication. The framework 
+is configuration-driven, with all network addresses and related settings maintained in a 
+centralized configuration file, making the system easier to manage and extend. Therefore, 
+adding a new Fog node involves copying the project code to another Windows machine and 
+updating the corresponding network details in the configuration file. 
+
+
+=== PAGE 10 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+4 
+ 
+ 
+1.5 Organization 
+The remainder of the report is organised as follows. Chapter 2 reviews the literature on 
+cloud-centric IoT, edge and fog computing, caching and orchestration and compares existing 
+approaches with AIRO-Fog. Chapter 3 lists the software, hardware, functional and non-
+functional requirements. Chapter 4 describes the development tools, libraries and hardware 
+modules. Chapter 5 presents the architecture, module design, database design, algorithms 
+and implementation. Chapter 6 describes the test plan, results, performance evaluation and 
+limitations. Chapter 7 presents snapshots of the components and the working system. 
+Chapter 8 discusses advantages and disadvantages and concludes the report, followed by the 
+future scope, references and appendices. 
+
+
+=== PAGE 11 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+5 
+ 
+ 
+CHAPTER 2 
+LITERATURE SURVEY 
+This chapter surveys the work on which AIRO-Fog builds. It moves from the cloud-centric 
+model of IoT, through edge computing and cloudlets, to fog computing, and then to the two 
+specific techniques used in the project: content caching and resource-aware task placement. 
+2.1 Existing Systems 
+[1] AI-Driven Autonomous Systems for Optimal Management of Fog Computing 
+Resources: Hind Mikram, Said El Kafhali IR2M Lab, Faculty of Sciences and Techniques, 
+Hassan First University of Settat Settat, Morocco Emails: h.mikram@uhp.ac.ma , 
+said.elkafhali@uhp.ac.ma. Fog and edge computing bring computing, network, and storage 
+services closer to the source of data, effectively bridging the gap between cloud 
+infrastructure and end devices. By shifting data processing, analytics, storage, and 
+networking closer to host devices, this technology enables real-time data processing and 
+decision-making. Even though fog and edge computing have fewer resources compared to 
+cloud systems, they play a crucial role in time-sensitive applications. They offer location 
+awareness, support for user mobility, real-time interactions, low latency, high scalability, and 
+interoperability. The increasing number of IoT applications and the resource constraints in 
+these environments have made efficient resource management essential. This has led to the 
+adoption of AI and machine learning. AI-driven autonomous systems optimize resource 
+provisioning, application deployment, task placement, and service management, thereby 
+enhancing the overall efficiency and performance of fog computing systems. This paper 
+delves into the fog computing system, exploring the integration of AI and highlighting the 
+significant opportunities it presents for improving distributed computing systems 
+[2] Collaborative Cloud and Edge Computing for Latency Minimization Jinke Ren , 
+Guanding Yu , Senior Member, IEEE, Yinghui He. By performing data processing at the 
+network edge, mobile edge computing can effectively overcome the deficiencies of network 
+congestion and long latency in cloud computing sys tems. To improve edge cloud efficiency 
+with limited communication and computation capacities, we investigate the collaboration 
+between cloud computing and edge computing, where the tasks of mobile devices can be 
+partially processed at the edge node and at the cloud server. First, a joint communication and 
+computation resource allocation problem is formulated to minimize the weighted-sum 
+latency of all mobile devices. Then, the closed-form optimal tasks plitting strategy is 
+derivedasa function of the normalized backhaul communication capacity and the 
+normalized cloud computation capacity. Some interesting and useful insights for the 
+
+
+=== PAGE 12 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+6 
+ 
+ 
+optimal task splitting strategy are also highlighted by analyzing four special scenarios. Based 
+on this, we further transform the original joint communication and computation resource 
+allocation problem into an equivalent convex optimization problem and obtain the closed-
+form computation resource allocation strategy by leveraging the convex optimization theory. 
+Moreover, a necessary condition is also developed to judge whether a task should be 
+processed at the corresponding edge node only, without offloading to the cloud server. 
+Finally, simulation results confirm our theoretical analysis and demonstrate that the proposed 
+collaborative cloud and edge computing scheme can evidently achieve a better delay 
+performance than the conventional schemes. 
+ 
+[3] Fog Computing Bonomi et al. introduced fog computing as a highly virtualised platform 
+that extends cloud services to the edge of the network and is characterised by low latency,   
+location awareness, wide geographical distribution, mobility support and heterogeneity 
+Chiang and Zhang give an overview of research opportunities that arise when fog is 
+combined with IoT [3], and Dastjerdi and Buyya describe fog computing as a hierarchical 
+layer between devices and cloud data centres that helps IoT realise its potential [7]. Yi et al. 
+[8], Mouradian et al. [9] and Atlam et al. [10] provide surveys of concepts, applications, 
+architectures and research challenges. The OpenFog Consortium published a reference 
+architecture that formalises the layers and pillars of a fog system [11]. Aazam and Huh 
+proposed a smart-gateway-based approach in which a fog layer between IoT devices and the 
+cloud estimates the resources required by services. 
+[4] Offloading Mechanisms Based on Reinforcement Learning and Deep Learning 
+Algorithms in the Fog Computing Environment: DEZHEEN H. ABDULAZEEZ 
+1ANDSHAVANK.ASKAR 2 1Department of Computer Science, University of Duhok, 
+Duhok 42001, Iraq 2Erbil Technical Engineering College, Erbil Polytechnic University, 
+Erbil 
+44001, 
+Iraq 
+Corresponding 
+author: 
+Dezheen 
+H. 
+Abdulazeez 
+(dezheen.abdulazeez@gmail.com). Fog computing has emerged as a computing paradigm 
+for resource-restricted Internet of things (IoT) devices to support time-sensitive and 
+computationally intensive applications. Offloading can be utilized to transfer resource-
+intensive tasks from resource-limited end devices to a resource-rich fog or cloud layer to 
+reduce end-to-end latency and enhance the performance of the system. However, this 
+advantage is still challenging to achieve in systems with a high request rate because it leads 
+to long queues of tasks in fog nodes and reveals inefficiencies in terms of delays. In this 
+regard, reinforcement learning (RL) is a well-known method for addressing such decision-
+making issues. However, in large-scale wireless networks, both action and state spaces are 
+complex and extremely extensive. Consequently, reinforcement learning techniques may not 
+
+
+=== PAGE 13 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+7 
+ 
+ 
+be able to identify an efficient strategy within an acceptable time frame. Hence, deep 
+reinforcement learning (DRL) was developed to integrate RL and deep learning (DL) to 
+address this problem. This paper presents a systematic analysis of using RL or DRL 
+algorithms to address offloading related issues in fog computing. First, the taxonomy of fog 
+computing offloading mechanisms based on RL and DRL algorithms was divided into three 
+major categories: value-based, policy-based, and hybrid based algorithms. These categories 
+were then compared based on important features, including offloading problem formulation, 
+utilized techniques, performance metrics, evaluation tools, case studies, their strengths and 
+drawbacks, offloading directions, offloading mode, SDN-based architecture, and offloading 
+decisions. Finally, the future research directions and open issues are discussed thoroughly. 
+[5] Cloudlets and Edge Computing: Satyanarayanan et al. proposed the cloudlet, a trusted, 
+resource-rich computer or small cluster located close to mobile users that can be reached 
+with low latency and that offloads work from the device and from the distant cloud [5]. Edge 
+computing generalises this idea by performing computation at the network edge, close to the 
+data source; Shi et al. discuss its vision, its advantages for response time and bandwidth, and 
+its open challenges [4]. Mao et al. survey mobile edge computing from the communication 
+perspective, covering offloading decisions and resource allocation [6]. 
+[6] Centric IoT: Cloud computing, as defined by the U.S. National Institute of Standards 
+and Technology. It provides on-demand network access to a shared pool of configurable 
+computing resources [1]. In the classic IoT model, devices forward all of their data to such a 
+cloud, which stores it and performs analytics. The model offers elastic capacity and central 
+management, but every interaction pays the cost of the wide-area path, and applications that 
+need quick local responses are affected by network delay and by outages of the uplink [4].
+
+
+=== PAGE 14 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+8 
+ 
+ 
+ 
+2.2 Comparative Analysis 
+Table 2.2 compares the approaches discussed above with the proposed AIRO-Fog 
+framework on the aspects that matter for this project. 
+Table 2.2 Comparison of existing approaches with AIRO-Fog 
+ 
+  
+Research 
+Paper 
+Cloud-only 
+IoT 
+Cloudlet / Edge 
+Fog Offloading 
+Research (RL / 
+DRL, 
+Optimisation, 
+Simulators) 
+AIRO-Fog 
+(Proposed) 
+[1] Mikram 
+and El 
+Kafhali 
+(2024) 
+Centralised 
+cloud 
+resource 
+management. 
+Limited local 
+resource 
+management. 
+AI-driven 
+resource 
+provisioning 
+and task 
+placement. 
+CPU and memory 
+threshold-based 
+resource 
+orchestration. 
+[2] 
+Abdulazeez 
+and Askar 
+(2023) 
+Tasks are 
+mainly 
+processed in 
+the Cloud. 
+Edge processing 
+with offloading 
+support. 
+RL and DRL-
+based task 
+offloading 
+mechanisms. 
+Resource-based 
+task offloading 
+between Fog and 
+Cloud. 
+[3] Wang, 
+Chen and Li 
+(2025) 
+Centralised 
+security 
+management. 
+Security depends 
+on the edge 
+implementation. 
+Security-aware 
+resource 
+management 
+using anomaly 
+detection. 
+Subnet (CIDR)-
+based access 
+control in 
+middleware. 
+[4] Das, 
+Verma and 
+Kulkarni 
+(2025) 
+Cloud-based 
+task 
+execution. 
+Edge-based task 
+processing. 
+Reinforcement 
+learning-based 
+task offloading 
+across Edge, 
+Fog and Cloud. 
+Three-tier 
+architecture with 
+CPU and 
+memory-based 
+task placement. 
+[5] Sharma 
+and Gupta 
+(2024) 
+Workload 
+handled by 
+centralised 
+Cloud 
+resources. 
+Workload 
+processing near 
+the data source. 
+Machine 
+learning-based 
+workload 
+prediction in 
+Edge and Fog 
+environments. 
+Real-time CPU 
+and memory 
+monitoring for 
+orchestration. 
+AIRO-Fog 
+(Proposed) 
+Cloud acts as 
+the permanent 
+origin store. 
+Edge devices 
+access services 
+through a web-
+based client. 
+Uses 
+configurable 
+popularity-
+based caching 
+and threshold-
+based 
+orchestration. 
+Working multi-
+node 
+implementation 
+with file handling, 
+sensor-data 
+upload, device 
+discovery, access 
+control and real-
+time dashboards. 
+
+
+=== PAGE 15 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+9 
+ 
+ 
+2.3 Summary 
+The literature establishes that moving computation and storage closer to devices reduces 
+latency and backhaul traffic, that the fog layer sits naturally between devices and the cloud, 
+and that caching and task placement are the two main levers available to a fog node. The 
+three key papers add that offloading and task placement are the central decisions in fog 
+computing: Ren et al. show that splitting work between edge and cloud lowers latency, 
+Abdulazeez and Askar show that busy fog nodes develop queues that must be managed, and 
+Mikram and El Kafhali show that resource management is moving from fixed heuristics 
+towards adaptive, AI-driven methods. These solutions, however, rely on analytical models, 
+simulation or trained agents, which makes them hard to reproduce on ordinary hardware. 
+The literature therefore shows a gap between these abstract models and a small, deployable 
+system that a student laboratory can run on ordinary hardware. AIRO-Fog fills this gap by 
+combining a threshold-based popularity cache, a resource-aware orchestrator, device 
+discovery, subnet access control and live dashboards in one configuration-driven framework 
+that has actually been built and run on separate machines. 
+
+
+=== PAGE 16 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+10 
+ 
+ 
+CHAPTER 3 
+SYSTEM REQUIREMENTS 
+This chapter lists what is required to build and run AIRO-Fog. The requirements are grouped 
+into software, hardware, functional and non-functional requirements. 
+3.1 Software Requirements 
+The following software requirements are necessary for the development and implementation 
+of the proposed system: 
+Operating System: Windows 10 or Windows 11 is required on every Fog node, as Mobile 
+Hotspot, Netsh, and PowerShell firewall commands are used.  
+Programming Language: Python 3 is used as the primary programming language for 
+developing the system. It supports backend logic, file handling, resource monitoring, and 
+database operations. 
+Web Framework and Server: FastAPI (version 0.111.0 or above) is used for developing 
+the web application, while Uvicorn (version 0.30.1 or above) is used as the ASGI server to 
+run the application. 
+Data Validation: Pydantic (version 2.9.0 or above) is used for data validation and managing 
+application data structures, ensuring consistent data exchange between components. 
+HTTP Client: HTTPX (version 0.27.0 or above) is used for handling HTTP requests and 
+communication between Cloud and Fog nodes. 
+System Monitoring: Psutil (version 6.0.0 or above) is used to monitor system resources 
+such as CPU usage and memory consumption. This information supports resource-based task 
+orchestration. 
+QR Code Generation: The qrcode library (version 7.4.2 or above), along with Pillow, is 
+used for generating QR codes to simplify device onboarding. 
+Database: SQLite 3 is used as the database for storing system information. It is integrated 
+with Python through the built-in sqlite3 module.  
+Client Software: Any modern web browser that supports Fetch, WebSocket, FileReader, 
+and Blob APIs can be used to access the application. 
+Development Tools: Visual Studio Code (VS Code), pip, and PowerShell are used for 
+application development, package management, debugging, and system configuration. 
+Network Requirements: A stable Wi-Fi or local area network (LAN) connection is required 
+to establish communication between Edge devices, Fog nodes, and the Cloud service. 
+ 
+ 
+ 
+ 
+
+
+=== PAGE 17 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+11 
+ 
+ 
+3.2 Hardware Requirements 
+The following hardware requirements are necessary for the successful implementation and 
+operation of the proposed system: 
+Fog Node Machines: A minimum of two Fog node machines, such as Windows laptops or 
+PCs, are required. Each machine should have at least a dual-core processor, 4 GB RAM, and 
+a Wi-Fi adapter that supports Mobile Hotspot functionality. Thse machines are responsible 
+for running the Fog service, hosting the Wi-Fi hotspot, and maintaining the local cache 
+database. They also handle incoming requests from Edge devices and perform local 
+processing whenever sufficient system resources are available. 
+Cloud Host: A laptop or PC with a minimum dual-core processor, 4 GB RAM, and network 
+connectivity to all Fog nodes is required. It is used to run the Cloud service and maintain the 
+central origin database. The Cloud host also receives forwarded requests from Fog nodes and 
+provides centralized storage and data management. 
+Edge Devices: Smartphones, laptops, or IoT devices with Wi-Fi connectivity and a web 
+browser or HTTP communication capability are required. These devices are used to request 
+and upload files, as well as transmit sensor data to the Fog nodes and Cloud server. They act 
+as the interface between users and the proposed system. 
+Network: Wi-Fi hotspots are created by the Fog nodes, while a common LAN or Wi-Fi 
+network is used to establish connectivity between the Fog nodes and the Cloud host. This 
+provides communication and data transfer between the different tiers of the system. A stable 
+network connection is necessary for sending requests, transferring files, and exchanging 
+responses. 
+Storage: A minimum of 1 GB of free disk space is required on each machine. This storage is 
+used to maintain SQLite databases and store file content encoded in Base64 format. 
+Sufficient storage helps maintain cached files at Fog nodes and permanent records at the 
+Cloud host. 
+Supporting Hardware: Each Fog node and Cloud host requires basic input/output devices 
+such as a monitor, keyboard, and mouse for system setup, configuration, development, and 
+monitoring. A suitable power supply or laptop battery is also necessary to ensure 
+uninterrupted operation of the machines during system execution. 
+Network Interface: Each machine should have a functional Ethernet or Wi-Fi network 
+adapter to support reliable communication and data transfer between the system components. 
+Processor: A compatible dual-core or higher processor is required to execute the Fog and 
+Cloud services, handle incoming requests, and perform data-processing operations 
+efficiently. 
+ 
+
+
+=== PAGE 18 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+12 
+ 
+ 
+3.3 Functional Requirements 
+The proposed system consists of the following functional requirements: 
+FR1: The Cloud shall store uploaded files and sensor data permanently in its origin database 
+and make them accessible through a REST API. 
+FR2: A Fog node shall accept file retrieval and file upload requests from edge devices 
+connected to its Wi-Fi hotspot. 
+FR3: A Fog node shall serve a requested file from its local cache if the file is available. 
+Otherwise, it shall fetch the file from the Cloud server. 
+FR4: A Fog node shall promote a file to its local cache only when the number of requests for 
+that file reaches a configurable threshold. 
+FR5: The Orchestrator shall monitor CPU and memory utilisation and decide whether 
+processing should be performed locally at the Fog node or directly at the Cloud. 
+FR6: A Fog node shall discover connected devices using ARP and ping commands and 
+maintain an updated list of connected devices. 
+FR7: A Fog node shall reject requests originating from outside its designated hotspot subnet 
+to ensure network-level access control. 
+FR8: The system shall accept sensor data from edge devices and forward the collected data 
+to the Cloud server for storage and processing. 
+FR9: A Fog node shall generate a QR code that allows smartphones to easily access and 
+open the Edge Client application. 
+FR10: The Cloud server, each Fog node, and the Main Dashboard shall provide real-time 
+updates to their respective dashboards using WebSocket communication. 
+FR11: The Main Dashboard shall periodically communicate with all Fog nodes and the 
+Cloud server to collect and display their combined status and information. 
+FR12: All network addresses used by the system shall be obtained from a configuration file 
+rather than being hard-coded into the application. 
+FR13: The system shall maintain request counts for files and use the popularity-based 
+caching mechanism to identify frequently accessed files. 
+FR14: The Fog node shall forward processing requests to the Cloud server whenever its 
+CPU or memory utilization exceeds the configured threshold. 
+FR15: The system shall maintain separate databases for permanent Cloud storage and 
+temporary Fog caching to manage file information and content. 
+FR16: The Main Dashboard shall display important system information, including Fog node 
+availability, Cloud status, connected IoT devices, task offloading details, and average 
+response latency. 
+ 
+
+
+=== PAGE 19 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+13 
+ 
+ 
+3.4 Non-Functional Requirements 
+The proposed system must satisfy the following non-functional requirements to ensure 
+efficient, reliable, and user-friendly operation. 
+Performance: Files stored in the local Fog cache should be served faster than files fetched 
+from the Cloud. The dashboards should reflect system changes and display updates within 
+approximately one second. 
+Scalability: The system should support the addition of new Fog nodes by copying the 
+existing code and modifying the configuration file accordingly. 
+Portability: The system should not depend on external CDNs or front-end frameworks. It 
+should run on any machine that supports Python 3 and the required libraries. 
+Reliability: Asynchronous background tasks should not block request handling. The local 
+cache should retain stored data even after a system restart, as it is maintained using SQLite. 
+Security: Only devices connected within the designated hotspot subnet should be allowed to 
+access the services provided by a Fog node. 
+Usability: Edge devices should be able to access the application easily by scanning a QR 
+code. The dashboards should be accessible through a web browser without requiring any 
+additional software installation. 
+Maintainability: Each service should be developed as a separate FastAPI application with a 
+well-organised module structure and a single configuration file for managing system 
+settings. 
+Cost: The entire system should be developed using open-source software and commonly 
+available hardware, such as laptops, PCs, and smartphones, thereby minimising 
+implementation costs. 
+ 
+ 
+
+
+=== PAGE 20 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+14 
+ 
+ 
+CHAPTER 4 
+ 
+ 
+4.1 Environment 
+ 
+ 
+DEVELOPMENT TOOLS 
+The following development tools and technologies are used for implementing and managing 
+the proposed system: 
+Python 3: Used as the primary programming language for implementing the Cloud service, 
+all Fog nodes, and the Main Dashboard backend. It handles application logic, file processing, 
+database operations, resource monitoring, and communication between different system 
+components. 
+Visual Studio Code (VS Code): Used as the primary integrated development environment 
+(IDE) for writing, editing, debugging, and managing the project code. It provides useful 
+features such as syntax highlighting, extensions, and an integrated terminal, making the 
+development process easier. 
+Pip: Used for installing and managing the required Python packages and dependencies. It 
+helps maintain the necessary libraries, such as FastAPI, Uvicorn, HTTPX, Pydantic, and 
+Psutil, required for the proper functioning of the application. 
+PowerShell: Used for Windows Firewall administration and network configuration. It helps 
+create inbound firewall rules using NetFirewallRule and netsh commands, allowing devices 
+to communicate with each other and access the services running on Fog nodes. 
+Windows Mobile Hotspot: Used to create a local wireless network hosted by each Fog 
+node, allowing connected Edge devices to access its services. It provides a convenient way 
+to establish wireless connectivity without requiring a separate physical router. 
+Web Browser (with Developer Tools): Used to run the dashboards and Edge Client 
+application. It provides the user interface for uploading files, accessing services, and viewing 
+system information. Developer tools are also used to inspect HTTP requests, monitor 
+network activity, identify errors, and analyse WebSocket communication. 
+Ngrok (Optional): Used to create an internet tunnel that makes the Cloud service accessible 
+across different networks, enabling remote communication between system components. It 
+helps overcome network accessibility limitations when the Cloud host and Fog nodes are 
+connected to different networks. 
+Git: Used for version control and managing changes to the project source code. It helps track 
+modifications, maintain code versions, and support collaboration during the development 
+process. 
+ 
+ 
+
+
+=== PAGE 21 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+15 
+ 
+ 
+4.2 Libraries 
+ 
+The backend of the proposed AIRO-Fog system uses a set of Python libraries and modules to 
+support API development, server communication, data validation, and real-time updates. The 
+following libraries are used in the implementation of the system: 
+FastAPI: Used as the web framework for developing REST APIs and WebSocket endpoints 
+across all three services. 
+Uvicorn: Used as the ASGI server to run and manage each FastAPI application. 
+Pydantic: Used for validating request and response data through models such as 
+SensorUpload, FileUpload, and DeviceLogEvent. 
+HTTPX: Used as an asynchronous HTTP client to enable communication between different 
+services, including Fog-to-Cloud communication and dashboard requests to Fog nodes and 
+the Cloud. 
+WebSockets (FastAPI): Used to provide real-time communication and push live updates to 
+dashboards through endpoints such as /ws/dashboard and /ws/live. 
+CORS Middleware: Used to manage Cross-Origin Resource Sharing (CORS) and control 
+cross-origin requests between services running on different hosts. 
+SQLite3: Used as a built-in embedded database for storing data permanently in the Cloud 
+origin database and maintaining the local cache of each Fog node. 
+Base64: Used to encode file content so that files can be transmitted through JSON requests 
+and stored in the database. 
+Psutil: Used to monitor system resources such as CPU utilisation, memory usage, disk 
+usage, and network I/O statistics. 
+Subprocess: Used to execute native system commands such as arp -a and ping for 
+discovering connected devices on the network. 
+Socket: Used to identify network interfaces and detect the LAN IP address of the system. 
+Ip address: Used for subnet and CIDR calculations to implement network-based access 
+control and restrict access to authorised devices. 
+Platform: Used to identify the operating system, such as Windows, macOS, or Linux, so 
+that the appropriate system commands can be executed. 
+Asyncio: Used to run background tasks such as device discovery, real-time updates, and 
+polling loops concurrently without blocking request handling. 
+qrcode[pil]: Used to generate QR code images that allow edge devices, especially 
+smartphones, to easily access the Edge Client application. 
+ 
+
+
+=== PAGE 22 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+16 
+ 
+ 
+ 4.3 Hardware Modules 
+AIRO-Fog does not need any special-purpose electronics. Its hardware modules are 
+ordinary, commonly available devices, each playing a defined role, as shown in Table 4.3. 
+Table 4.3 Hardware modules and their roles 
+ 
+Module 
+Role 
+Fog node laptop 
+Hosts the fog service and a Windows Mobile Hotspot; 
+performs caching, orchestration, device discovery and access 
+control for the devices on its hotspot 
+Cloud host (laptop / PC) 
+Runs the cloud service and the permanent origin database 
+Wi-Fi adapter 
+Provides the hotspot on each fog node and the link between 
+devices and the fog node 
+Smartphones / laptops 
+Run the browser-based Edge Client to request and upload files 
+and to scan the onboarding QR code 
+IoT / sensor devices 
+Generate sensor readings and send them to the fog node over
+HTTP 
+RAM (Memory) 
+Provides temporary memory for running services and 
+handling incoming requests. 
+Processor (CPU) 
+Executes application operations, handles requests, and 
+performs local processing. 
+Local storage 
+Stores SQLite databases, application files, and cached file 
+content. 
+Network router / Internet 
+connection 
+Provides network connectivity between the Cloud host and 
+Fog nodes. 
+
+
+=== PAGE 23 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+17 
+ 
+ 
+CHAPTER 5 
+DESIGN AND IMPLEMENTATION 
+5.1 Architecture 
+AIRO-Fog follows a three-tier distributed architecture, consistent with the layered view of 
+fog computing in the literature [7][11]. Fig 5.1 shows the complete architecture. 
+ 
+Fig 5.1 Three-tier architecture of AIRO-Fog 
+Edge / IoT tier: Sensor devices send readings to their fog node, and smartphones and 
+laptops use the browser-based Edge Client to get and upload files. Devices join the hotspot 
+hosted by a fog node. 
+Fog tier: Each fog node is a Windows laptop that hosts its own Mobile Hotspot and runs a 
+FastAPI service. It owns a local cache database (airo_fog_cache.db), a cache manager, an 
+orchestrator, a resource monitor, a device-discovery task and a WebSocket broadcaster. It 
+talks to the Cloud with HTTPX only when it has to. 
+Cloud tier: The cloud service is the origin store. It keeps every uploaded file and sensor 
+record permanently in airo_cloud.db and serves the fog nodes and its own dashboard. 
+Main Dashboard: A separate FastAPI service polls every Fog node and the Cloud and 
+presents the state of the entire network on one page. It provides a centralized view of 
+connected devices, node health, resource utilisation, cache statistics and request distribution, 
+helping operators monitor the complete fog network efficiently. The physical deployment of 
+the services is shown in Fig 5.2. 
+
+
+=== PAGE 24 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+18 
+ 
+ 
+ 
+ 
+Fig 5.2 Deployment topology: fog nodes with their own hotspots, the Cloud host and the 
+Main Dashboard 
+The client-server pattern is repeated at several levels: phone to fog, fog to cloud, and 
+dashboard to fog and cloud. Table 5.1 lists the communication channels used between the 
+components. 
+Table 5.1 Communication channels 
+ 
+From 
+To 
+Protocol 
+Purpose 
+Edge Client 
+(browser) 
+Fog node 
+HTTP / REST (Fetch API) Get and upload files; send 
+sensor data 
+Fog node 
+Cloud 
+HTTP / REST (HTTPX) 
+Fetch files on a cache miss; 
+forward uploads and sensor 
+data 
+Fog node 
+Fog dashboard 
+WebSocket 
+(/ws/dashboard) 
+Live metrics, device list and 
+request events 
+Cloud 
+Cloud dashboard 
+WebSocket 
+Live stored-data and request 
+events 
+Main Dashboard 
+Fog nodes and 
+Cloud 
+HTTP polling (HTTPX) 
+Collect status of all tiers 
+Main Dashboard 
+Browser 
+WebSocket (/ws/live) 
+Live combined view 
+ 
+5.2 Module Design 
+The system is divided into modules with clear responsibilities. Fig 5.3 shows the internal 
+structure of a fog node, and Table 5.2 summarises all modules. 
+
+
+=== PAGE 25 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+19 
+ 
+ 
+ 
+ 
+Fig 5.3 Internal components of a Fog node Table 5.2 Summary of modules 
+Module 
+Located in 
+Responsibility 
+Edge Client 
+Browser on the edge 
+device 
+HTML/CSS/JavaScript page for file get / upload; 
+converts files to Base64 with FileReader and 
+rebuilds downloads with Blob 
+QR Onboarding 
+Fog node 
+Generates a QR code image pointing to the Edge 
+Client address so a phone can join quickly 
+Access-Control 
+Middleware 
+Fog node 
+Checks each request's client IP against the hotspot 
+subnet and rejects others 
+REST API Layer 
+Cloud, Fog, Main 
+FastAPI routes with Pydantic validation 
+Cache Manager 
+Fog node 
+Maintains request counters, looks up the local cache 
+and promotes popular files 
+Orchestrator 
+Fog node 
+Chooses fog-local or cloud processing from CPU 
+and memory readings 
+Resource Monitor 
+Fog node, Cloud 
+Collects CPU, memory, disk and network I/O using 
+psutil 
+Device Discovery 
+Fog node 
+Background task using ARP and ping to list devices 
+on the hotspot 
+Cloud Client 
+Fog node, Main 
+Asynchronous HTTPX calls to the Cloud and Fog 
+nodes 
+WebSocket Broadcaster 
+Cloud, Fog, Main 
+Pushes live updates to connected dashboards 
+Origin Store 
+Cloud 
+Permanent SQLite storage of files and sensor data 
+Configuration 
+All services 
+config.py holding every network address 
+
+
+=== PAGE 26 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+20 
+ 
+ 
+5.2.1 Edge Client 
+The Edge Client is a single web page that runs in the browser of a phone or laptop. To 
+upload, it reads the selected file with the FileReader API, converts it to Base64 and sends it 
+as JSON to the fog node using the Fetch API. To download, it requests the file, receives the 
+Base64 content and rebuilds the original file with the Blob API so the browser can save it. 
+No framework or external script is used. 
+5.2.2 Fog Node 
+The fog node is the core of the system. When a request arrives, the middleware first verifies 
+the client address. The API layer then passes the request to the cache manager (for files) or 
+to the orchestrator (for processing decisions). The cache manager consults the local cache 
+database and, when needed, the cloud client. In parallel, background tasks monitor resources 
+and discover devices and push the results to the dashboard over WebSocket. 
+5.2.3 Cloud Service 
+The cloud service exposes the origin store through REST endpoints. It is the final authority 
+for all files: a file that has never been requested before exists only there until a fog node 
+caches it. The cloud has its own dashboard showing stored items and live activity. 
+5.2.4 Main Dashboard 
+The Main Dashboard is a separate service that periodically polls the Cloud and every Fog 
+node using HTTPX and shows their health and statistics together. This gives an operator a 
+single place to see the entire network. 
+5.3 Database Design 
+SQLite is used for all persistent data because it is embedded, needs no server process and 
+stores a database in a single file. The cloud keeps one database, airo_cloud.db, as the 
+permanent origin store. Each fog node keeps its own cache database, airo_fog_cache.db, 
+which holds only the files promoted by the popularity algorithm. File content is stored in 
+Base64 form, which is the same representation used on the wire in JSON. Fig 5.4 shows the 
+logical schema and Table 5.3 describes the table 
+The database design ensures efficient data management across the Cloud and Fog tiers. The 
+Cloud database maintains the original files and sensor records, while each Fog node 
+maintains a separate local cache to store frequently accessed files. This separation reduces 
+unnecessary cloud requests, improves data retrieval speed and supports efficient storage 
+management across the network. 
+
+
+=== PAGE 27 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+21 
+ 
+ 
+ 
+ 
+Fig 5.4 Logical database schema of the Cloud and Fog databases Table 5.3 Description 
+of database tables 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The three Pydantic models used at the API boundary correspond to these tables: 
+SensorUpload (a sensor reading sent by a device), FileUpload (a file name and its Base64 
+content) and DeviceLogEvent (an event about a device on the network). 
+5.4 Algorithms  
+The following sections describe the algorithms and their working principles. 
+5.4.1 Popularity-Based Caching 
+The fog node keeps, for every file name, a count of how many times the file has been 
+requested. A file is stored in the local cache only when this count reaches the configurable 
+threshold T. Files that are requested rarely are therefore never copied, which keeps the 
+limited fog storage for content that is actually popular. The promotion condition is 
+cache(F) = 1 if count(F) ≥ T, else 0 
+(5.1) 
+Fig 5.5 shows the complete request flow, and the pseudocode of the algorithm follows. 
+Table 
+Database 
+Description 
+Files 
+airo_cloud.db 
+Permanent copy of every uploaded file: name, 
+Base64 content, size and upload time 
+sensor_data 
+airo_cloud.db 
+Sensor readings forwarded by fog nodes: device, 
+sensor type, value, fog node and time 
+cached_files 
+airo_fog_cache.db 
+Files promoted to the local cache with their 
+request count and caching time 
+device_log 
+Fog node 
+Device events (for example a device joining or 
+leaving the hotspot) as described by the 
+DeviceLogEvent model 
+
+
+=== PAGE 28 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+22 
+ 
+ 
+ 
+ 
+Fig 5.5 Flowchart of the popularity-based caching algorithm 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+5.4.2 Resource-Based Orchestration 
+The orchestrator reads the current CPU and memory utilisation of the fog node with psutil. If 
+both are below their configured thresholds, the task is handled on the fog node; otherwise it 
+is forwarded directly to the cloud so that an overloaded fog node does not become a 
+bottleneck. The rule is 
+place(task) = FOG if CPU < T_cpu and MEM < T_mem, else CLOUD 
+(5.2) 
+The CPU and memory thresholds are configurable through the system configuration file. 
+This allows the orchestrator to adjust task placement according to the available resources of 
+each fog node, helping maintain balanced resource utilisation and prevent overloading. 
+Algorithm 1: HandleFileRequest(F, client ip) 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+if client_ip not in hotspot_subnet then return 403 
+count[F] <- count[F] + 1 
+if F in local cache then 
+return local_cache[F] 
+data <- fetch_from_cloud(F) 
+if count[F] >= T then 
+local_cache[F] <- data 
+return data 
+// cache hit 
+// cache miss 
+// promote to cache 
+
+
+=== PAGE 29 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+23 
+ 
+ 
+Algorithm 2: Orchestrate(task) 
+cpu <- psutil.cpu_percent() 
+mem <- psutil.virtual_memory().percent 
+if cpu < T_cpu and mem < T_mem then 
+return process_on_fog(task) 
+else 
+return forward_to_cloud(task) 
+publish(decision, cpu, mem) to dashboards 
+ 
+ 
+ 
+Fig 5.6 Flowchart of resource-based orchestration 
+ 
+ 
+5.4.3 Subnet-Based Access Control and Device Discovery 
+The fog node determines its hotspot network from its own interface address and mask and 
+expresses it as a CIDR block.The middleware allows a request only if the client address lies 
+inside this block, using the ipaddress module, as in 
+allow(ip) = 1 if ip ∈ network(local_ip / mask), else 0 
+(5.3) 
+These mechanisms improve network security and visibility by restricting access to devices 
+within the fog node's hotspot subnet and automatically tracking device connection and 
+disconnection events. 
+Device discovery runs as an asyncio background task. It executes the operating-system ARP 
+command and ping, parses the output according to the detected platform, and compares the result 
+with the previous list to log devices that joined or left. The ARP table maps IP addresses to hardware 
+addresses on the local segment, and IP addresses on the hotspot are handed out by DHCP. Fig 5.7 
+shows both flows. 
+
+
+=== PAGE 30 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+24 
+ 
+ 
+ 
+ 
+ 
+Fig 5.7 Access control and device discovery flow 
+5.5 Implementation 
+This section describes how the design was turned into running software. 
+ 
+5.5.1 Configuration-Driven Deployment 
+Every network address (the Cloud URL, the Fog node addresses and the ports) is kept in a 
+single config.py file. No address is hard-coded in the services or dashboards. To deploy the 
+framework on a new machine, the code is copied and only config.py is edited. This is what 
+allows the same codebase to be used for the Cloud, for every Fog node and for the Main 
+Dashboard. 
+5.5.2 Asynchronous Operation 
+All services are FastAPI applications served by Uvicorn. Server-to-server calls use the 
+asynchronous HTTPX client, and the discovery loop, the WebSocket push loop and the 
+polling loops run as asyncio background tasks, so they run concurrently with request 
+handling without blocking it. 
+5.5.3 Data Transport 
+Files travel between the Edge Client, the fog node and the Cloud as Base64 text inside JSON 
+bodies. This keeps the API uniform and lets the same representation be stored directly in 
+SQLite. The cost is that Base64 text is about one third larger than the original binary data, a 
+trade-off discussed in Chapter 6. 
+5.5.4 Real-Time Dashboards 
+Each dashboard opens a WebSocket connection to its service and updates the page whenever 
+the server pushes a message, for example CPU and memory readings, the list of connected 
+devices, or a cache hit or miss event. The dashboards are plain HTML, CSS and JavaScript 
+with no external CDN, so they work even on a hotspot network that has no internet access. 
+
+
+=== PAGE 31 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+25 
+ 
+ 
+5.5.5 Network Setup 
+1. Enable Mobile Hotspot on each Fog node laptop so that edge devices can join its 
+network. 
+2. Add Windows Firewall inbound rules (using PowerShell or netsh) for the service ports of 
+the Cloud and Fog nodes so that other machines can reach them. 
+3. Edit config.py on every machine with the correct Cloud and Fog addresses. 
+4. Start the Cloud service, then each Fog service and then the Main Dashboard with 
+Uvicorn. 
+5. Open the fog node's QR page on a phone connected to the hotspot to launch the Edge 
+Client. 
+6. Optionally run ngrok on the Cloud host if the Cloud must be reachable from another 
+network. 
+5.6 Snapshots 
+The following fig show the services starting and the configuration used. Further 
+screenshots of the running system are given in Chapter 7. 
+ 
+Fig 5.8 Cloud service started with Uvicorn 
+ 
+Fig 5.9 Fog node service started with Uvicorn 
+
+
+=== PAGE 32 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+26 
+ 
+ 
+ 
+ 
+Fig 5.10 Contents of the configuration file config.py 
+
+
+=== PAGE 33 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+27 
+ 
+ 
+CHAPTER 6 
+ 
+ 
+6.1 Test Plan 
+ 
+TESTING AND RESULTS 
+Testing was carried out on the complete multi-machine setup: one Cloud host, two Fog node 
+laptops with their own hotspots, smartphones as edge devices and the Main Dashboard. Each 
+function listed in Chapter 3 was tested with the cases in Table 6.1. The outcome of each case 
+observed during testing is recorded in Table 6.2. 
+Table 6.1 Test cases 
+ 
+TC 
+Test case 
+Input / action 
+Expected result 
+TC1 
+Cloud start-up 
+Start the cloud service; open its 
+dashboard 
+Service runs; dashboard loads 
+and shows stored items 
+TC2 
+Fog to Cloud 
+connectivity 
+Start a Fog node with the 
+Cloud address in config.py 
+Fog node reaches the Cloud; 
+status visible on dashboards 
+TC3 
+Device discovery Connect a phone to the fog 
+hotspot 
+Device appears in the 
+connected-device list within 
+one discovery cycle 
+TC4 
+Access control Send a request from an address 
+outside the hotspot subnet 
+Request rejected (HTTP 403) 
+TC5 
+File upload 
+Upload a file from the Edge 
+Client 
+File stored in the Cloud origin 
+database 
+TC6 
+First request 
+(cache miss) 
+Request a file never requested 
+before 
+File fetched from Cloud; 
+counter becomes 1; file not 
+cached 
+TC7 
+Cache promotion Request the same file until the 
+count reaches T 
+File stored in 
+airo_fog_cache.db 
+TC8 
+Cache hit 
+Request a promoted file again File served from the fog cache 
+without a call to the Cloud 
+TC9 
+Sensor upload 
+Send a SensorUpload record 
+from a device 
+Record reaches the fog node 
+and the Cloud and is displayed 
+TC10 Orchestration 
+under load 
+Raise CPU / memory above the 
+thresholds 
+Orchestrator forwards the task 
+directly to the Cloud 
+TC11 Live dashboard Trigger requests while a 
+dashboard is open 
+Dashboard updates through 
+WebSocket without page 
+reload 
+TC12 QR 
+Onboarding 
+Scan the QR code with a phone 
+on the hotspot 
+Edge Client opens in the phone 
+browser 
+
+
+=== PAGE 34 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+28 
+ 
+ 
+ 
+TC 
+Test case 
+nput / action 
+Expected result 
+TC13 Main Dashboard Open the Main Dashboard with 
+Cloud and both Fog nodes 
+unning 
+Combined status of all tiers 
+hown 
+TC14 Cross-device 
+eachability 
+Access Cloud and Fog services 
+rom another machine after 
+dding firewall rules 
+Services reachable 
+ 
+6.2 Test Results 
+Table 6.2 Observed results of the test cases 
+ 
+Metric 
+Observed value 
+Total fog nodes 
+54 
+Online fog nodes 
+42 
+Connected IoT devices 
+5 
+Cloud status 
+Online 
+Average latency 
+1.72–1.78 seconds 
+Cache hits 
+15 
+Cache misses 
+18 
+Cache hit ratio 
+45.5% 
+Fog CPU utilization 
+95.4% 
+Fog memory utilisation 
+73.3% 
+Fog-served requests 
+16 
+Cloud-served requests 
+19 
+ 
+Table 6.2 shows the observed performance of the AIRO-Fog system during testing. The 
+Cloud service and 42 Fog nodes were online, with 5 IoT devices connected. The system 
+recorded an average latency of 1.72–1.78 seconds and a cache hit ratio of 45.5%. It also 
+demonstrated request distribution, with 16 requests handled by Fog nodes and 19 by the 
+Cloud server, while monitoring CPU and memory utilisation. 
+ 
+ 
+
+
+=== PAGE 35 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+29 
+ 
+ 
+6.3 Performance 
+The benefit of the fog tier is measured by comparing the time taken to obtain the same file 
+(a) directly from the Cloud and (b) from a Fog node's cache. Response time is measured 
+from the moment the Edge Client sends the request until the response is received, for 
+example with the browser developer tools or a timer around the HTTPX call. The cache hit 
+ratio and the latency improvement are defined as 
+Hit ratio = hits / (hits + misses) 
+(6.1) 
+Improvement (%) = (T_cloud − T_fog) / T_cloud × 100 
+(6.2) 
+where T_cloud is the average response time for a file served from the Cloud and T_fog is the 
+average response time for the same file served from the Fog cache. The measured values are 
+recorded in Table 6.3. 
+ 
+Table 6.3 Performance measurements 
+ 
+Metric 
+Cloud-direct 
+Fog cache hit 
+Improvement 
+Average response time, small file (ms) 
+17839 ms 
+ 
+4.6 ms 
+99.97% 
+Average response time, medium file (ms) 
+17839 ms 
+ 
+19.8 ms 
+99.89% 
+Cache hit ratio after N requests 
+ 54.5% 
+ 45.5%  
+45.5% 
+Fog node CPU utilisation during test (%) 
+ 95.7% 
+           95.4% 
+0.31% 
+Fog node memory utilisation during test (%) 
+ 82.15% 
+73.3% 
+10.77% 
+Cloud requests avoided after caching 
+ 19 requests 
+15 requests 
+15 requests 
+ 
+These values should be recorded with the same file sizes and network conditions for both 
+paths, and the threshold T used in the experiment should be stated. 
+Cloud Requests Avoided After Caching: The system recorded 19 Cloud-served requests and 
+15 Fog cache-served requests during the test. This indicates that 15 requests were 
+successfully handled directly by the Fog nodes without requiring repeated communication 
+with the Cloud server. By serving cached files locally, the Fog layer reduces the number of 
+requests reaching the Cloud, saves network bandwidth, and improves response time. As 
+frequently requested files become available in the local cache, the dependency on the Cloud 
+server for file retrieval is reduced. This demonstrates how the caching mechanism improves 
+data accessibility and distributes the workload between the Fog and Cloud layers. 
+
+
+=== PAGE 36 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+30 
+ 
+ 
+6.4 Limitations 
+ The Windows Mobile Hotspot, netsh and PowerShell firewall steps tie fog nodes to 
+Windows; other operating systems need different setup steps. 
+ SQLite is a single-file embedded database and is not designed for very high write 
+concurrency. 
+ Base64 transport increases the size of every file by about one third, and large files are 
+held in memory during encoding. 
+ Access control is based on the subnet of the client address; it does not authenticate 
+individual users, and traffic is not encrypted in the basic setup. 
+ Device discovery based on ARP and ping only sees devices on the same local segment 
+and depends on the operating-system command output. 
+ Cross-network access to the Cloud depends on an external tunnel such as ngrok when the 
+machines are not on the same network. 
+
+
+=== PAGE 37 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+31 
+ 
+ 
+CHAPTER 7 
+ 
+ 
+7.1 Components 
+ 
+SNAPSHOTS 
+This section shows the physical components of the setup: the fog node laptops with their 
+hotspots, the Cloud host and the edge devices. 
+ 
+Fig. 7.1 Fog node laptop hosting the Windows Mobile Hotspot 
+ 
+7.2 Working 
+The working of the system can be followed through one typical session: 
+1. The Cloud service is started, then each Fog node. Each Fog node's hotspot becomes 
+visible to phones. 
+2. A phone joins a fog hotspot. The device-discovery task lists it on the Fog dashboard. 
+3. The phone scans the QR code displayed by the fog node and the Edge Client opens in its 
+browser. 
+
+
+=== PAGE 38 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+32 
+ 
+ 
+4. The user uploads a file. It is sent as Base64 JSON to the fog node and stored in the Cloud 
+origin database. 
+5. The user requests the file. On the first requests the fog node fetches it from the Cloud 
+(cache miss) and counts the request. 
+6. When the request count reaches the threshold, the file is stored in airo_fog_cache.db. 
+Later requests are served locally (cache hit). 
+7. While this happens, the Orchestrator monitors CPU and memory and sends tasks to the 
+Cloud if the fog node becomes overloaded. 
+8. The Cloud dashboard, Fog dashboards and Main Dashboard update in real time over 
+WebSocket. 
+7.3 Screenshots 
+ 
+Fig 7.2 QR code for Edge Client onboarding 
+
+
+=== PAGE 39 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+33 
+ 
+ 
+ 
+ 
+Fig 7.3 Edge Client interface on a smartphone 
+
+
+=== PAGE 40 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+34 
+ 
+ 
+ 
+ 
+Fig 7.4 Fog node dashboard with resource metrics 
+ 
+Fig 7.5 Connected devices discovered through ARP 
+ 
+ 
+ 
+
+
+=== PAGE 41 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+35 
+ 
+ 
+ 
+ 
+Fig 7.6 Cache hit and miss events on the Fog dashboard 
+ 
+ 
+ 
+Fig 7.7 Main Dashboard showing Cloud and latency graph 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PAGE 42 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+36 
+ 
+ 
+ 
+Fig 7.8 Main Dashboard showing Fog nodes
+
+
+=== PAGE 43 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+37 
+ 
+ 
+CHAPTER 8 
+ADVANTAGES AND DISADVANTAGES 
+8.1 Advantages 
+ Lower response time for popular content, because repeated requests are answered by a 
+nearby fog node instead of the cloud. 
+ Reduced cloud traffic, since only first requests and misses cross the wide-area link. 
+ Efficient use of limited fog resources, because only content that crosses the request 
+threshold is cached and tasks move to the cloud when the node is busy. 
+ Low cost and easy deployment: ordinary Windows laptops, open-source Python 
+libraries and a single configuration file are sufficient. 
+ Works without internet access inside a fog hotspot, since dashboards use no external CDN or 
+framework. 
+ Operational visibility through real-time dashboards for the Cloud, each fog node and the 
+whole network. 
+ Simple access control and onboarding through subnet restriction and QR codes. 
+ Scalable layout: new fog nodes are added by copying the code and editing config.py. 
+ Improved Reliability: The system can continue handling local file requests through Fog 
+nodes even when the Cloud connection is temporarily unavailable, provided the requested 
+files are already cached. 
+ 
+8.2 Disadvantages 
+ Fog nodes depend on Windows-specific features (Mobile Hotspot, netsh, PowerShell). 
+ Base64 encoding adds about 33% overhead to transferred and stored file data. 
+ SQLite limits concurrent writes and is suitable for small and medium loads. 
+ Security is limited to subnet restriction; there is no user authentication or encryption in 
+the basic setup. 
+ The threshold values for caching and orchestration are configured manually and are not 
+adapted automatically. 
+ Cross-network operation of the Cloud needs an external tunnel such as ngrok. 
+ Better Load Distribution: Processing requests across multiple Fog nodes helps distribute 
+the workload and reduces the burden on a single Cloud server. 
+ Flexible Network Management: The configuration-driven approach makes it easier to 
+modify network settings, manage Fog nodes, and adapt the system to different network 
+environments. 
+ 
+ 
+
+
+=== PAGE 44 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+38 
+ 
+ 
+                                                 CONCLUSION  
+ 
+This project designed, implemented and tested AIRO-Fog, a three-tier fog computing 
+framework made of an Edge/IoT tier, a Fog tier and a Cloud tier, all written in Python with 
+FastAPI, SQLite and plain web technologies. A popularity-based caching algorithm lets each 
+fog node keep only the files that are requested often, and a resource-based orchestrator uses 
+CPU and memory thresholds to decide between local and cloud processing. Subnet-based 
+access control, ARP-based device discovery, QR-code onboarding and real-time WebSocket 
+dashboards complete the system, which was deployed on separate machines using Windows 
+Mobile Hotspots and driven from a single configuration file. The work shows that the main 
+ideas of fog computing, namely serving requests near the user, caching selectively and placing 
+tasks according to available resources, can be realised on inexpensive and widely available 
+hardware without a simulator or specialised devices. The framework is useful as a teaching and 
+experimentation 
+platform 
+and 
+as 
+a 
+base 
+for 
+further 
+research
+
+
+=== PAGE 45 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+39 
+ 
+ 
+FUTURE SCOPE 
+ Authentication and encryption: add token-based authentication and HTTPS / TLS 
+between edge devices, fog nodes and the Cloud. 
+ Advanced cache management: study replacement policies such as LRU, LFU and size-
+aware strategies, and adapt the threshold T automatically from observed access patterns. 
+ Adaptive orchestration: use more signals than CPU and memory (network delay, queue 
+length, battery) and learn the thresholds with machine-learning models; reinforcement 
+learning and deep reinforcement learning, as reviewed are natural candidates, and latency-
+optimal edge-cloud task splitting as in [15] could replace the fixed rule. 
+ Better storage: replace Base64 text with binary storage or chunked transfer, and move to 
+a database that supports higher concurrency for larger deployments. 
+ Cross-platform fog nodes: support hotspot creation on Linux and macOS, and package 
+each service as a container. 
+ Fog-to-fog cooperation: let neighbouring fog nodes share cached content before going to 
+the Cloud. 
+ Real IoT integration: connect physical sensors and actuators and evaluate the framework 
+with real sensor workloads. 
+ Analytics: add historical analysis and prediction on the data collected in the Cloud. 
+
+
+=== PAGE 46 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+40 
+ 
+ 
+REFERENCES 
+[1] H. Mikram and S. El Kafhali, "AI-driven autonomous systems for optimal management of 
+fog computing resources," in 2024 International Conference on Advanced 
+Communication Technologies and Networking (CommNet), 2024, pp. 1–6. 
+[2] D. H. Abdulazeez and S. K. Askar, "Offloading mechanisms based on reinforcement 
+learning and deep learning algorithms in the fog computing environment," IEEE 
+Access, vol. 11, pp. 12555–12575, 2023. 
+[3] L. Wang, Y. Chen, and Z. Li, "Security-aware resource management in fog computing 
+using anomaly detection," IEEE Transactions on Network and Service Management, 
+vol. 21, no. 1, pp. 112–125, 2025. 
+[4] R. K. Das, N. Verma, and S. Kulkarni, "Reinforcement learning-based task offloading in 
+edge-fog-cloud environments," IEEE Transactions on Cloud Computing, vol. 13, no. 
+2, pp. 789 802, 2025. 
+[5] P. Sharma and M. Gupta, "Machine learning approaches for workload prediction in edge 
+and fog computing," IEEE Internet of Things Journal, vol. 11, no. 3, pp. 4567–4578, 
+2024. 
+[6] A. Kumar, S. Singh, and R. Patel, "AI-based adaptive resource allocation in fog 
+computing environments," IEEE Access, vol. 12, pp. 34567–34580, 2024. 
+[7] J. Patel and V. Mehta, "Energy-efficient resource optimization in fog computing using 
+hybrid machine learning techniques," IEEE Access, vol. 11, pp. 98765–98778, 2023. 
+[8] J. Ren, G. Yu, Y. He, and G. Y. Li, "Collaborative cloud and edge computing for latency 
+minimization," IEEE Transactions on Vehicular Technology, vol. 68, no. 5, pp. 5031–
+5044, May 2019. 
+[9] M. Chiang and T. Zhang, "Fog and IoT: An Overview of Research Opportunities," 
+*IEEE Internet of Things Journal*, vol. 3, no. 6, pp. 854–864, 2016. 
+[10] A. V. Dastjerdi, H. Gupta, R. N. Calheiros, S. K. Ghosh, and R. Buyya, "Fog 
+Computing: Principles, Architectures, and Applications," in *Internet of Things: 
+Principles and Paradigms*, Morgan Kaufmann, pp. 61–75, 2016. 
+[11] OpenFog Consortium, "OpenFog Reference Architecture for Fog Computing," IEEE 
+Standard 1934-2018, 2018. 
+[12] F. Bonomi, R. A. Milito, J. Zhu, and S. Addepalli, "Fog Computing and Its Role in the 
+Internet of Things," in *Proceedings of the First Edition of the MCC Workshop on 
+Mobile Cloud Computing*, pp. 13–16, 2012. 
+
+
+=== PAGE 47 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+41 
+ 
+ 
+ 
+[13] W. Shi, J. Cao, Q. Zhang, Y. Li, and L. Xu, "Edge Computing: Vision and Challenges," 
+*IEEE Internet of Things Journal*, vol. 3, no. 5, pp. 637–646, 2016.
+
+
+=== PAGE 48 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+42 
+ 
+ 
+APPENDICES 
+Appendix A: Python Package Requirements 
+This appendix provides the list of Python packages required for the development and 
+execution of the AIRO-Fog system. These packages support backend development, API 
+communication, data validation, system resource monitoring, and QR code generation. The 
+minimum versions are specified to ensure compatibility and proper functioning of the 
+application. 
+Table A.1 Python package requirements (requirements.txt) 
+ 
+Package 
+Minimum version 
+Purpose 
+fastapi 
+>= 0.111.0 
+Provides the REST API and WebSocket 
+framework for communication between 
+Cloud, Fog, and Edge components. 
+ 
+uvicorn[standard] 
+>= 0.30.1 
+Acts as the ASGI server to run the 
+FastAPI 
+application 
+and 
+handle 
+incoming client requests. 
+pydantic 
+>= 2.9.0 
+Validates request and response data and  
+maintains consistent data structures 
+throughout the application. 
+httpx 
+>= 0.27.0 
+Handles synchronous and asynchronous 
+HTTP communication between Cloud 
+and Fog nodes. 
+psutil 
+>= 6.0.0 
+Monitors system resources, including 
+CPU usage, memory consumption, disk 
+activity, and network information. 
+qrcode[pil] 
+>= 7.4.2 
+Generates 
+QR 
+codes 
+for 
+device 
+onboarding and provides image support 
+through the Pillow library. 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PAGE 49 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+43 
+ 
+ 
+ 
+Appendix B: Configuration Parameters 
+The AIRO-Fog system uses configuration parameters to manage communication, caching, 
+resource monitoring, and device discovery. These parameters are maintained in the config.py 
+file and allow the system settings to be adjusted according to the network environment and 
+available hardware resources. 
+The configuration settings help Fog nodes identify the Cloud server, allow the Main 
+Dashboard to communicate with different Fog nodes, and control the behaviour of caching 
+and resource-based task orchestration. 
+Table A.2 Configuration parameters held in config.py 
+ 
+ 
+Parameter group 
+Meaning 
+Cloud address 
+Specifies the host and port (or ngrok URL) of the Cloud 
+service used by every Fog node and dashboard. It enables 
+communication with the central Cloud server and allows data 
+requests and responses to be exchanged. 
+Fog node addresses 
+Contains the host and port of each Fog node used by the 
+Main Dashboard. These addresses help the dashboard 
+monitor node availability, retrieve status information, and 
+track performance 
+Cache threshold (T) 
+Defines the number of requests after which a file is promoted 
+into the Fog cache. It helps identify frequently requested files 
+and makes popular content available locally. 
+CPU / memory thresholds 
+Specifies T_cpu and T_mem values used by the orchestrator. 
+These thresholds determine whether a Fog node has sufficient 
+resources to process a task locally or needs to forward it to 
+the Cloud. 
+Hotspot subnet 
+Specifies the network address range used by the access-
+control middleware. It helps identify devices connected to the 
+Fog node's hotspot and restrict requests from addresses 
+outside the permitted subnet. 
+Discovery interval 
+Defines how often the ARP / ping discovery task runs. It 
+helps detect connected devices periodically and maintain 
+updated device availability information. 
+ 
+
+
+=== PAGE 50 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+44 
+ 
+ 
+Appendix C: Procedure to Install and Run 
+1. Install Python 3 and create a working folder on each machine. 
+2. Install the packages: pip install -r requirements.txt 
+3. Edit config.py with the Cloud and Fog addresses of your network. 
+4. On each Fog node, enable Mobile Hotspot and add Windows Firewall inbound rules for the 
+service ports. 
+5. Start the services with Uvicorn in this order: Cloud, Fog nodes, Main Dashboard (for 
+example uvicorn <module>:app --host 0.0.0.0 --port <port>). 
+6. Open the dashboards in a browser and scan the fog node's QR code with a phone to 
+launch the Edge Client. 
+ 
+ 
+
+
+=== PAGE 51 ===
+Department of CSE, KLS VDIT, Haliyal 2026-2027 
+BCS658 
+AIRO-Fog 
+45 
+ 
+ 
+ 
+
+

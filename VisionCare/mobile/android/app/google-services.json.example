@@ -1,0 +1,2 @@
+# Copy your real Firebase Android config over android/app/google-services.json
+# Download from Firebase Console → Project settings → Your apps → Android.
